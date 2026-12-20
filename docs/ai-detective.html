@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Detective | A free AI literacy course for beginners</title>
+<meta name="description" content="Check AI answers in five short film club mysteries. Learn to spot outdated sources, ask better questions and build a working lookup tool. No coding or sign-up.">
+<link rel="canonical" href="https://sumit6597.github.io/rag-citation-evaluation/ai-detective.html">
+<meta property="og:title" content="AI Detective | Can you catch Pip’s mistakes?">
+<meta property="og:description" content="Five free, playable lessons on checking AI answers. Build a working film club assistant and take it home.">
+<meta property="og:url" content="https://sumit6597.github.io/rag-citation-evaluation/ai-detective.html">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"AI Detective","description":"Five interactive film club mysteries about checking AI answers against evidence. Finish with a working offline lookup tool.","provider":{"@type":"Organization","name":"Atlancey","url":"https://sumit6597.github.io/rag-citation-evaluation/"},"isAccessibleForFree":true,"inLanguage":"en","educationalLevel":"Beginner","url":"https://sumit6597.github.io/rag-citation-evaluation/ai-detective.html"}</script>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#12213a;--teal:#104950;--mint:#a0f1db;--gold:#ffdc69;--paper:#f7faf6;--blue:#234ada;--line:#cbd8d8}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.48 ui-rounded,"Avenir Next","Trebuchet MS",system-ui,sans-serif}
+.wrap{margin:auto;width:min(1000px,92%)}
+a{color:var(--blue);text-underline-offset:4px}
+header{border-bottom:1px solid var(--line);background:white}
+.top,.line,.brand,.title,.utility{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top{min-height:62px;font-size:15px;font-weight:650}
+.brand{font:700 20px Arial,sans-serif;letter-spacing:-.8px;text-decoration:none;color:var(--ink)}
+.brand i{width:21px;height:22px;margin-left:5px;border-radius:3px;transform:skewY(-9deg);background:#264fee;box-shadow:-4px 4px #8ce9c3}
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2,h3{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,62px);font-weight:850}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:20px;margin-top:20px;letter-spacing:-.02em}
+.title{justify-content:flex-start;margin:27px 0 8px;gap:22px;flex-wrap:wrap}
+.title span,small,.fine{font-size:14px;color:#45616a}
+.opening{font-size:18px;max-width:72ch}
+.line{font-size:15px;margin:23px 0 8px}
+#strip{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:13px 6px;background:var(--ink);position:relative;border-radius:9px}
+#strip:before,#strip:after{content:"";position:absolute;left:9px;right:9px;height:5px;background:repeating-linear-gradient(90deg,#dde7e9 0 7px,transparent 7px 17px);top:4px}
+#strip:after{top:auto;bottom:4px}
+button,.primary,select,label{font:inherit}
+button,.primary{font-weight:720;line-height:1.3;cursor:pointer;border:2px solid var(--ink);color:var(--ink);background:white;padding:12px 16px;min-height:46px;border-radius:12px;text-align:center}
+button:hover{background:#e6f8ff}
+button:active,.primary:active{transform:translateY(2px)}
+#strip button{font-size:16px;border:0;border-radius:4px;background:#e5edee;padding:5px}
+#strip button.solved{background:var(--mint)}
+#strip button[aria-current=step]{background:var(--gold)}
+#strip button:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#strip :focus-visible{outline-color:white;outline-offset:1px;box-shadow:inset 0 0 0 3px var(--blue)}
+.stage{display:grid;grid-template-columns:38% 1fr;margin:18px 0 0;overflow:hidden;border:2px solid var(--ink);border-radius:22px;background:white;box-shadow:0 5px var(--ink)}
+aside{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#22616a 1px,transparent 1.5px) 0 0/16px 16px,var(--teal);padding:22px 30px 36px;color:white}
+.pip{width:min(316px,100%);display:block;margin:0 auto 16px}
+aside strong{color:var(--mint);font-size:16px}
+blockquote{font:600 clamp(22px,2vw,27px)/1.26 Georgia,serif;text-wrap:pretty;margin-top:5px}
+.task{padding:clamp(24px,3vw,40px);align-self:center;min-width:0}
+#brief{margin:9px 0 16px}
+#clues{border-left:4px solid #1f766e;background:#e8f6f0;padding:1px 16px;border-radius:0 10px 10px 0}
+#clues p{font-size:16px;margin:11px 0}
+#clues:empty{display:none}
+#choices{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+#choices button{flex:1 1 118px;box-shadow:0 3px var(--ink)}
+#choices button[aria-pressed=true]{background:var(--mint)}
+#choices label{display:grid;gap:4px;flex:1 0 100%;font-weight:650}
+select{display:block;width:100%;max-width:100%;font-size:16px;background:white;color:var(--ink);border-radius:8px;padding:10px;border:1px solid #61747f}
+summary,.textlink{font-size:16px;color:var(--blue);font-weight:650;padding:12px 0;cursor:pointer;width:fit-content;min-height:44px}
+summary:hover{text-decoration:underline}
+#feedback{background:#fff2c7;padding:14px 16px;margin:8px 0 16px;border-radius:10px}
+#feedback.yes{background:#d8f9ea}
+#feedback strong{display:block;margin-bottom:4px}
+#feedback:focus,#caseTitle:focus,#end:focus{outline:none}
+.primary{display:inline-block;background:var(--gold);text-decoration:none;box-shadow:0 3px var(--ink)}
+.primary:hover{background:#ffe99b}
+#reward{text-align:center;padding:30px 24px;background:white;border:2px solid;border-radius:20px;margin-top:24px}
+#reward p{max-width:61ch;margin:12px auto}
+#reward .primary{margin:10px}
+.textlink{display:inline-block;margin:0 10px}
+.seal{background:var(--gold);display:grid;place-items:center;font-size:36px;margin:0 auto 16px;width:68px;height:68px;border-radius:50%;border:3px solid;outline:2px dashed var(--ink);outline-offset:4px}
+.utility{justify-content:flex-end}
+#restart{border:0;background:transparent;text-decoration:underline;font-size:14px;padding-right:0}
+#confirm{text-align:right}
+#confirm button{font-size:15px;margin:6px 0 6px 6px}
+#family{padding:28px 0 60px;border-top:1px solid var(--line);margin-top:12px}
+#family p{max-width:72ch;margin:10px 0}
+#family details{border-bottom:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){
+ .yes,.seal{animation:stamp .28s ease-out}
+ @keyframes stamp{from{transform:scale(1.04) rotate(-1deg)}to{transform:none}}
+}
+@media(max-width:720px){
+ body,.opening{font-size:16px}
+ .top{min-height:52px}
+ .title{margin:18px 0 8px;gap:4px 12px}
+ .title span{font-size:13px}
+ .stage{display:block;margin-top:12px}
+ aside{flex-direction:row;justify-content:flex-start;gap:12px;padding:14px 16px 14px 6px}
+ .pip{width:30%;flex-shrink:0;margin:0}
+ blockquote{font-size:19px}
+ aside strong{font-size:14px}
+ .line{margin-top:14px;flex-wrap:wrap;gap:3px}
+ #strip{gap:3px;padding-inline:4px}
+ #strip button{font-size:13px;min-width:0;padding:3px 0;overflow-wrap:anywhere}
+ #strip span{display:block}
+ .task{padding:18px 16px}
+ #clues{padding-inline:10px}
+ #clues p{font-size:15px;margin:8px 0}
+ #brief{margin:7px 0 12px}
+ #choices button{padding-inline:9px}
+ #choices label{min-width:0}
+ h3{margin-top:16px}
+ #reward{padding:24px 12px}
+}
+@media print{header,#strip,aside,.utility,#confirm,.primary,#choices,#hint,#next,#game:has(#reward:not([hidden])) .stage,.textlink{display:none}#reward{break-inside:avoid}}
+mark{background:#ffea8d;color:var(--ink)}
+#choices.miss [aria-pressed=true]{background:#ffedba}
+#choices.notes button{flex-basis:100%;text-align:left;font-size:16px;font-weight:550}
+#choices.pockets button{display:flex;align-items:center;justify-content:center;gap:9px}
+.pockets button:before{content:"";flex:none;width:25px;height:25px;border:2px solid var(--ink);border-radius:3px 3px 13px 13px;background:repeating-linear-gradient(90deg,white 0 3px,transparent 3px 6px) 50% 4px/100% 2px no-repeat,#169c65}
+.pockets button+button:before{background-color:#ff9327}
+#game.win .eyes{fill:#ffdc69}
+#feedback,#next{scroll-margin-block:14px}
+#audit ol{padding-inline-start:22px}
+#audit li{font-size:15px;padding:8px}
+#audit strong{display:block}
+#audit .failed{background:#fff2c7}
+@media(max-width:500px){
+ .title{margin-top:12px}
+ .opening{font-size:15px}
+ .line{margin-top:10px}
+ .task{padding-top:14px}
+ #choices.pockets button{flex-direction:column;font-size:15px;gap:5px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="index.html"><i aria-hidden="true"></i>Citation Lab</a><a href="#family">Family guide</a></div></header>
+<main class="wrap">
+<div class="title"><h1>AI Detective</h1><span>Free course · No coding</span></div>
+<p class="opening">Pip runs the film club’s help desk. Its answers sound great. Can you prove which ones are right before movie night?</p>
+<noscript><p>The interactive cases need JavaScript. Play the family challenge below with a partner or <a href="index.html#lab">explore the film lab</a>.</p></noscript>
+<div id="game" hidden>
+<div class="line"><strong id="progress"></strong><small id="saved"></small></div>
+<nav id="strip" aria-label="Choose a case">
+<button>Match</button><button>Time</button><button>Ask</button><button>Proof</button><button>Build</button>
+</nav>
+<div class="stage">
+<aside>
+<svg class="pip" viewBox="0 0 340 223" aria-hidden="true" fill="none" stroke="#10263b" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+<defs>
+ <g id="reel"><circle r="44" fill="#9cdccb"/><circle r="34" fill="#397983"/><g fill="#d8fcdf" stroke-width="3"><circle cy="-21" r="8"/><circle cx="20" cy="-6" r="8"/><circle cx="12" cy="17" r="8"/><circle cx="-12" cy="17" r="8"/><circle cx="-20" cy="-6" r="8"/></g><circle r="6" fill="#fee691"/></g>
+ <path id="spark" d="M0-13Q1-1 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13" fill="#ffe299" stroke="none"/>
+</defs>
+<ellipse cx="169" cy="206" rx="113" ry="9" stroke="none" fill="#0b343f"/>
+<use href="#spark" x="43" y="92"/><use href="#spark" x="291" y="43"/><use href="#spark" x="272" y="159"/>
+<g transform="rotate(-5 164 130)">
+<use href="#reel" x="124" y="64"/><use href="#reel" x="216" y="64"/>
+<path d="M124 170l-4 23m85-23 4 23" stroke-width="12"/>
+<path fill="#ffb750" d="M93 193q8-17 34-7l4 14H91Zm108-2q26-12 38 9h-40Z"/>
+<path fill="#ef9438" d="M81 109q-16 0-16 13v24q0 14 17 14h12v-51Z"/>
+<rect x="80" y="84" width="167" height="99" rx="23" fill="#ffbc52"/>
+<path d="M93 106q3-10 15-10h106" stroke="#fff2b7" stroke-width="7"/>
+<rect x="100" y="105" width="126" height="61" rx="22" fill="#153449"/>
+<g class="eyes" fill="#b7ffe0" stroke="none"><ellipse cx="134" cy="133" rx="10" ry="16"/><ellipse cx="193" cy="133" rx="10" ry="16"/></g>
+<path d="M155 144q9 12 17 0" stroke="#b7ffe0" stroke-width="4"/>
+<path d="M248 131l26-10" stroke-width="12"/>
+<path d="M252 128l-25 55" stroke-width="14"/>
+<circle cx="267" cy="98" r="37" fill="#ffdd72"/><circle cx="267" cy="98" r="27" fill="#91ecd9"/>
+<path d="M251 100q0-14 16-17" stroke="white" stroke-width="6"/>
+<path d="M246 150q-18-9-23 2t12 14q14 2 11-16Z" fill="#fff8db"/>
+</g></svg>
+<div><strong id="speaker">Pip says</strong><blockquote id="claim"></blockquote></div>
+</aside>
+<section class="task" aria-labelledby="caseTitle">
+<h2 id="caseTitle" tabindex="-1"></h2>
+<p id="brief"></p>
+<div id="clues"></div>
+<h3 id="question"></h3>
+<div id="choices"></div>
+<details id="hint"><summary>Get a hint</summary><p></p></details>
+<div id="feedback" role="status" tabindex="-1" hidden></div>
+<button class="primary" id="next" hidden>Next case</button>
+<details id="audit" hidden><summary>See all 12 answers</summary><ol></ol></details>
+</section>
+</div>
+<section id="reward" hidden aria-labelledby="end">
+<div class="seal" aria-hidden="true">★</div>
+<h2 id="end" tabindex="-1">Movie night is on!</h2>
+<p>You matched the item, checked the date, asked for the desk and refused to guess. Your assistant passed all 12 film club tests.</p>
+<h3>Show someone how it works</h3>
+<p>Ask someone which desk they used. Open your assistant, switch between Loft and Pier and explain why the answer changes. Then try the rain question.</p>
+<a class="primary" href="film-club-assistant.html" download="film-club-assistant.html">Download my assistant</a>
+<a class="textlink" href="film-club-assistant.html">Open it in this browser</a>
+<p class="fine">Keep the HTML file and open it in a browser. It works offline with the club’s sample questions. There’s no chat service or AI model inside.</p>
+</section>
+<div class="utility"><button id="restart">Start over</button></div>
+<div id="confirm" hidden><p>Clear the solved cases in this browser?</p><button id="clear">Clear progress</button><button id="cancel">Keep playing</button></div>
+</div>
+<section id="family">
+<h2>Play together</h2>
+<p>Let the learner make the first guess. Instead of giving the answer, ask “Which words helped you decide?” Take turns being Pip and the detective. There’s no timer or penalty for trying again.</p>
+<h3>Try a new mystery away from the screen</h3>
+<p>A library poster says “Open until 6.” A newer sign says “From Friday, open until 7 at the East branch.” It’s Saturday. Pip says every branch is open until 7. What do you ask first?</p>
+<details><summary>Compare your reasoning</summary><p>Ask which branch. East has evidence for 7. The newer notice says nothing about other branches. Check a current notice for the right branch before making the trip.</p></details>
+<details><summary>What does this teach about AI?</summary>
+<p>Some AI tools search documents before writing an answer. This is called retrieval-augmented generation, or RAG. The game uses scripted examples and real searches of a tiny handbook. Pip can pick a perfectly real sentence from the wrong page. Even when all 12 examples pass, another question might fail.</p>
+<p>Try one case at a time. The course remembers which cases you’ve solved on this device when browser storage is available. Reopen a case to try it again. Start over clears that record. No account, personal details, ads or analytics scripts are needed.</p></details>
+<details><summary>For adults who want to build further</summary>
+<p>Try the <a href="rag-playground.html">policy date exercise</a> or <a href="rag-citation-playground.html">duplicate quote exercise</a>. The <a href="index.html#lab">free Python lab</a> includes the film club questions and grader.</p>
+<p>I’m Sumit Kumar, the creator of this course. I also sell a <a href="https://atlancey.gumroad.com/l/whcocj" data-track="paid">$49 Production RAG Starter Kit on Gumroad</a> for developers who need to import their own documents, replay citations and save failures as tests. It runs locally with Python, Docker, FastAPI and pgvector. Everything in this course is free.</p></details>
+</section>
+</main>
+<script>(()=>{"use strict";
+const data={"cases":[{"id":"last-show","slice":"current","question":"What is the Moonbeam projector return time on the final loan day?","topic":"moonbeam-return","desk":"Loft","on":"2025-03-21","action":"answer","doc":"loft-spring","quote":"Bring the Moonbeam back to the Loft by 20:00 on the last day of the loan."},{"id":"archive-night","slice":"historical","question":"What is the Moonbeam projector return time on the final loan day?","topic":"moonbeam-return","desk":"Loft","on":"2025-02-28","action":"answer","doc":"loft-winter","quote":"The Moonbeam projector return time is 18:00 on the final loan day."},{"id":"changeover","slice":"boundary","question":"When is the Moonbeam due back?","topic":"moonbeam-return","desk":"Loft","on":"2025-03-01","action":"answer","doc":"loft-spring","quote":"Bring the Moonbeam back to the Loft by 20:00 on the last day of the loan."},{"id":"pier-screen","slice":"sibling-desk","question":"What is the Moonbeam projector return time on the final loan day?","topic":"moonbeam-return","desk":"Pier","on":"2025-03-21","action":"answer","doc":"pier","quote":"The Pier accepts Moonbeam returns until 16:00 on the last day."},{"id":"which-desk","slice":"needs-detail","question":"What is the Moonbeam projector return time?","topic":"moonbeam-return","desk":null,"on":"2025-03-21","action":"clarify"},{"id":"before-print","slice":"no-valid-edition","question":"What was the Loft deadline for returning the Moonbeam on that date?","topic":"moonbeam-return","desk":"Loft","on":"2024-12-31","action":"abstain"},{"id":"cable-bag","slice":"shared-rule","question":"What goes in the cable pouch?","topic":"cable-pouch","desk":null,"on":"2025-03-21","action":"answer","doc":"packing-list","quote":"Pack two HDMI leads and one blue USB adapter in the cable pouch."},{"id":"one-more-day","slice":"shared-rule","question":"How do I request a loan extension?","topic":"loan-extension","desk":"Pier","on":"2025-03-21","action":"answer","doc":"packing-list","quote":"Request one extra loan day in the booking log before the original return time."},{"id":"orange-pocket","slice":"exact-identifier","question":"Which pocket holds the LX-4 lens cap?","topic":"cap-storage","desk":"Loft","on":"2025-03-21","action":"answer","doc":"packing-list","quote":"The LX-4 lens cap goes in the orange pocket of its case."},{"id":"pier-cards","slice":"identical-text","question":"Where do I leave memory cards?","topic":"memory-cards","desk":"Pier","on":"2025-03-21","action":"answer","doc":"pier","quote":"Leave memory cards in a numbered sleeve at the desk."},{"id":"rain-check","slice":"missing-rule","question":"Does insurance cover a Moonbeam projector returned in the rain?","topic":"rain-insurance","desk":"Loft","on":"2025-03-21","action":"abstain"},{"id":"slate-label","slice":"unicode-span","question":"Which paper label goes on the clapperboard?","topic":"slate-label","desk":null,"on":"2025-03-21","action":"answer","doc":"packing-list","quote":"The clapperboard marked 🎬 takes the paper label reading Take Two."}],"film":[{"doc":"loft-winter","topic":"moonbeam-return","start":48,"end":114,"quote":"The Moonbeam projector return time is 18:00 on the final loan day."},{"doc":"loft-winter","topic":"memory-cards","start":133,"end":185,"quote":"Leave memory cards in a numbered sleeve at the desk."},{"doc":"loft-spring","topic":"moonbeam-return","start":48,"end":121,"quote":"Bring the Moonbeam back to the Loft by 20:00 on the last day of the loan."},{"doc":"loft-spring","topic":"memory-cards","start":140,"end":192,"quote":"Leave memory cards in a numbered sleeve at the desk."},{"doc":"pier","topic":"moonbeam-return","start":42,"end":104,"quote":"The Pier accepts Moonbeam returns until 16:00 on the last day."},{"doc":"pier","topic":"memory-cards","start":123,"end":175,"quote":"Leave memory cards in a numbered sleeve at the desk."},{"doc":"packing-list","topic":"cable-pouch","start":52,"end":116,"quote":"Pack two HDMI leads and one blue USB adapter in the cable pouch."},{"doc":"packing-list","topic":"loan-extension","start":137,"end":215,"quote":"Request one extra loan day in the booking log before the original return time."},{"doc":"packing-list","topic":"cap-storage","start":233,"end":288,"quote":"The MB-2 lens cap goes in the green pocket of its case."},{"doc":"packing-list","topic":"cap-storage","start":290,"end":346,"quote":"The LX-4 lens cap goes in the orange pocket of its case."},{"doc":"packing-list","topic":"slate-label","start":364,"end":429,"quote":"The clapperboard marked 🎬 takes the paper label reading Take Two."}],"stop":["a","an","and","are","at","by","do","does","for","from","how","i","in","is","it","of","on","the","to","what","when","where","which","with"],"docs":{"loft-winter":{"id":"loft-winter","text":"# Loft desk winter edition\n\n## Moonbeam return\n\nThe Moonbeam projector return time is 18:00 on the final loan day.\n\n## Memory cards\n\nLeave memory cards in a numbered sleeve at the desk.\n","digest":"2b4b854bcb5f52d9c58861c4a66c45d3a97d9fc782dd2214dc7dffc93ef8e236","desk":"Loft","from":"2025-01-01","until":"2025-03-01"},"loft-spring":{"id":"loft-spring","text":"# Loft desk spring edition\n\n## Moonbeam return\n\nBring the Moonbeam back to the Loft by 20:00 on the last day of the loan.\n\n## Memory cards\n\nLeave memory cards in a numbered sleeve at the desk.\n","digest":"ac7f7d3331676e28af567295de6e09bf80d457649a8667af75de4854b48617a1","desk":"Loft","from":"2025-03-01","until":null},"pier":{"id":"pier","text":"# Pier desk handbook\n\n## Moonbeam return\n\nThe Pier accepts Moonbeam returns until 16:00 on the last day.\n\n## Memory cards\n\nLeave memory cards in a numbered sleeve at the desk.\n","digest":"32db7510660ec7a31d7e81e2681541f1fffc94c6fb79551b4bc796be84ec8a96","desk":"Pier","from":"2025-01-01","until":null},"packing-list":{"id":"packing-list","text":"# Packing list and desk procedures\n\n## Cable pouch\n\nPack two HDMI leads and one blue USB adapter in the cable pouch.\n\n## Loan extension\n\nRequest one extra loan day in the booking log before the original return time.\n\n## Cap storage\n\nThe MB-2 lens cap goes in the green pocket of its case.\n\nThe LX-4 lens cap goes in the orange pocket of its case.\n\n## Slate label\n\nThe clapperboard marked 🎬 takes the paper label reading Take Two.\n","digest":"aa262aacdd7d8015eb9683e7de927dd9f9fbc0706032b291873d6fa79133d0f1","desk":"*","from":"2025-01-01","until":null}}};
+const $ = id => document.getElementById(id);
+const announce = action => document.dispatchEvent(new CustomEvent("citationlab",{detail:{action}}));
+const stop = new Set(data.stop);
+const terms = text => (text.toLowerCase().match(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu)||[]).filter(t=>!stop.has(t));
+const active = (d,on) => d.from <= on && (!d.until || on < d.until);
+const allowed = (d,desk) => d.desk==="*" || d.desk===desk;
+const exact = p => [...data.docs[p.doc].text].slice(p.start,p.end).join("")===p.quote;
+const fmt = d => new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+const esc = t => String(t).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const windowText = d => (d.desk==="*"?"All desks":d.desk)+" · "+(d.until?fmt(d.from)+" to "+fmt(new Date(Date.parse(d.until)-86400000).toISOString().slice(0,10)):"From "+fmt(d.from));
+
+// The free lab computes BM25 statistics after filtering the candidate pool.
+function best(question, pool){
+  if(!pool.length) return null;
+  const query = new Set(terms(question));
+  const bags = pool.map(p=>terms(p.quote+" "+p.topic.replaceAll("-"," ")));
+  const mean = bags.reduce((sum,b)=>sum+b.length,0)/bags.length || 1;
+  let high=0, winner=null;
+  pool.forEach((p,i)=>{
+    const bag=bags[i];
+    let score=0;
+    for(const word of [...query].sort()){
+      const tf=bag.filter(t=>t===word).length;
+      if(!tf) continue;
+      const df=bags.filter(b=>b.includes(word)).length;
+      score+=Math.log1p((pool.length-df+.5)/(df+.5))*tf*2.2/(tf+1.2*(.25+.75*bag.length/mean));
+    }
+    if(score>high || (winner && high===score && (p.doc<winner.doc || (p.doc===winner.doc && p.start<winner.start)))){
+      high=score; winner=p;
+    }
+  });
+  return winner;
+}
+function predict(c,scoped,bank=data.billing){
+  let pool=bank.filter(p=>p.topic===c.topic);
+  if(scoped){
+    pool=pool.filter(p=>active(data.docs[p.doc],c.on));
+    if(!c.desk && pool.some(p=>data.docs[p.doc].desk!=="*")) return {action:"clarify"};
+    pool=pool.filter(p=>allowed(data.docs[p.doc],c.desk));
+  }
+  const p=best(c.question,pool);
+  return p?{action:"answer",p}:{action:"abstain"};
+}
+function grade(c,r){
+  if(r.action!==c.action) return false;
+  if(!r.p) return true;
+  const p=r.p,d=data.docs[p.doc];
+  return p.doc===c.doc && p.quote===c.quote && exact(p) && active(d,c.on) && allowed(d,c.desk);
+}
+const tabs = [...$("strip").children];
+const names = tabs.map(t=>t.textContent);
+const key = "citation-lab.detective.v1";
+let current=0, part=0, solved=0, local=true;
+try{
+  const record=JSON.parse(localStorage.getItem(key));
+  if(record && Number.isInteger(record.solved) && record.solved>=0 && record.solved<=31 &&
+      Number.isInteger(record.current) && record.current>=0 && record.current<5){
+    ({solved,current}=record);
+  }
+}catch{local=false}
+const passage = (doc,topic)=>data.film.find(p=>p.doc===doc && p.topic===topic).quote;
+const caps=data.film.filter(p=>p.topic==="cap-storage").map(p=>p.quote);
+const loft=passage("loft-spring","moonbeam-return");
+const pier=passage("pier","moonbeam-return");
+const winter=passage("loft-winter","moonbeam-return");
+const packing=passage("packing-list","cable-pouch");
+const cases=[
+  [{
+    title:"The missing lens cap",claim:"I put the LX-4 cap in the green pocket. Good to go!",
+    brief:"We need that cap for the first shot. Check Pip’s answer against the packing list.",
+    clues:caps,question:"Pack the LX-4 cap. Pick a pocket.",hint:"Match every letter and number on the cap before you look at the color.",
+    answers:[
+      ["Green pocket","Green fits the MB-2. The model on our cap is LX-4. Find that exact code."],
+      ["Orange pocket",null]
+    ],win:"Exact match",why:"The LX-4 goes in orange. Pip found a real rule for a different cap. When two names look similar, check the whole label."
+  }],
+  [{
+    title:"Two hours vanished",claim:"Quick! The projector has to go back by 6 pm.",
+    brief:"Today is March 1, the last day of our loan at the Loft. Both pages mention the Moonbeam projector.",
+    clues:["Through February 28 · "+winter,"From March 1 · "+loft],
+    question:"Which deadline applies today?",hint:"18:00 means 6 pm. 20:00 means 8 pm. Which page includes March 1?",
+    answers:[["6 pm","That was the deadline through February 28. The new page starts on March 1."],["8 pm",null]],
+    win:"Two hours back",why:"The new rule starts today. We have time to finish the scene. Now test your fix on an old loan."
+  },{
+    title:"Rewind one day",claim:"Got it. I’ll always use the newest page!",
+    brief:"A friend returned the projector on February 28. Was 7 pm on time that day?",
+    clues:["Through February 28 · "+winter,"From March 1 · "+loft],
+    question:"Pick the deadline for that loan.",hint:"Use the date of the loan, even when you check it later.",
+    answers:[["6 pm · late",null],["8 pm · on time","That would be true one day later. The spring page wasn’t in effect yet."]],
+    win:"Time traveler",why:"The 6 pm rule still applied on February 28. Always picking the newest page would rewrite the past."
+  }],
+  [{
+    title:"Which door?",claim:"I can tell every crew to return its projector at 8 pm.",
+    brief:"A different crew asks for today’s return time. It’s March 21. Their message leaves out one important detail.",
+    clues:["Loft · "+loft,"Pier · "+pier],
+    question:"What would you ask them?",hint:"Both pages apply today. Find the detail that changes the answer.",
+    answers:[["What’s your film called?","A film title won’t tell us which desk lent the projector."],["Which desk lent it?",null],["Who is directing?","Different directors can use the same desk. Check the headings again."]],
+    win:"Good question",why:"A short follow-up beats a confident guess. The crew just wrote back."
+  },{
+    title:"A reply from the crew",speaker:"The crew replies",claim:"We borrowed it from the Pier desk. Is 5 pm okay?",
+    brief:"You have the missing detail. Choose the message to send back in this story.",
+    clues:["Loft · "+loft,"Pier · "+pier],
+    question:"What’s your reply?",hint:"16:00 is 4 pm. Follow the rule at Pier.",
+    answers:[["No, return it by 4 pm",null],["Yes, you have until 8 pm","8 pm is for Loft. The Pier desk closes this loan earlier."]],
+    win:"Right desk",why:"The Pier deadline is 4 pm. Now the crew knows to leave earlier. When a detail changes the answer, ask for it."
+  }],
+  [{
+    title:"Rain on the set",claim:"The projector is insured against rain. I’m sure of it.",
+    brief:"These are the only notes we found. Do they tell us whether the film club has rain insurance?",
+    clues:[packing,passage("packing-list","loan-extension")],
+    question:"Which answer can you defend?",hint:"A missing rule doesn’t prove the opposite. Look for a sentence about insurance.",
+    answers:[["Yes, it’s covered","Neither note promises coverage. A confident answer still needs a source."],["No, it isn’t","Missing information does not prove there is no coverage."],["We can’t tell",null]],
+    win:"No guessing",why:"We need the insurance policy. Now try another claim with the same notes."
+  },{
+    title:"Prove it",claim:"The cable pouch needs a blue USB adapter.",
+    brief:"This time, back up the answer with the exact note. A source that supports a claim is evidence.",
+    clues:["A · "+passage("packing-list","loan-extension"),"B · "+packing],
+    question:"Tap the sentence that proves it.",hint:"Find the words “blue USB adapter”.",
+    answers:[["Note A","That tells you how to extend a loan. Look for the item in the pouch."],["Note B",null]],
+    win:"Proof finder",why:"Pip got this one right. Note B names the blue USB adapter. A good detective can show exactly which words support an answer."
+  }],
+  [{
+    title:"Build Pip’s new rulebook",claim:"Can you fix my search before the premiere?",
+    brief:"Choose how Pip should look up answers. Run all 12 film club questions. Keep improving the rules until every check passes.",
+    clues:[],question:"What should Pip do?",hint:"Match the date and the desk. Ask for a missing desk when it matters. When there’s no evidence, say so."
+  }]
+];
+const settings=[
+  ["Which pages can Pip read?","Any date","Match the loan date"],
+  ["What if desks have different rules?","Match the desk or ask","Use any desk"],
+  ["What if there’s no evidence?","Guess from another topic","Say “I don’t know”"]
+];
+function update(){
+  tabs.forEach((button,i)=>{
+    const done=!!(solved & (1<<i));
+    button.classList.toggle("solved",done);
+    button.innerHTML="<span>"+(done?"✓":i+1)+"</span> "+names[i];
+    button.setAttribute("aria-label","Case "+(i+1)+", "+names[i]+(done?", solved":""));
+    button.setAttribute("aria-current",current===i?"step":"false");
+  });
+  $("progress").textContent=tabs.filter(b=>b.classList.contains("solved")).length+" of 5 cases solved";
+  if(local) try{localStorage.setItem(key,JSON.stringify({current,solved}))}catch{local=false}
+  $("saved").textContent=local?"Saved in this browser":"Progress in this tab";
+  $("reward").hidden=solved!==31;
+}
+function move(el){
+  el.focus({preventScroll:true});
+  el.scrollIntoView({block:"nearest"});
+}
+function clearFeedback(){
+  $("feedback").hidden=$("next").hidden=$("audit").hidden=true;
+  $("audit").open=false;
+  $("game").classList.remove("win");
+  $("choices").classList.remove("miss");
+  $("clues").querySelectorAll("mark").forEach(m=>m.replaceWith(m.textContent));
+}
+function tell(title,text,win){
+  const status=$("feedback"), heading=document.createElement("strong");
+  heading.textContent=title;
+  status.replaceChildren(heading,text);
+  status.classList.toggle("yes",win);
+  $("choices").classList.toggle("miss",!win);
+  $("game").classList.toggle("win",win);
+  status.hidden=false;
+  if(win){
+    $("hint").open=false;
+    if(part+1===cases[current].length){
+      solved|=1<<current;
+      update();
+    }
+    $("next").textContent=part+1<cases[current].length?"Continue the case":solved===31?"See your project":"Next unsolved case";
+    $("next").hidden=false;
+    announce("fix");
+  }else{
+    $("next").hidden=true;
+    announce("run");
+  }
+  move(status);
+  if(win) $("next").scrollIntoView({block:"nearest"});
+}
+const explain = id=>({
+  "loft-winter":"Loft’s winter page",
+  "loft-spring":"Loft’s spring page",
+  "packing-list":"the packing list",
+  pier:"the Pier handbook",
+  clarify:"a question about the desk",
+  abstain:"no answer without evidence"
+})[id];
+function build(){
+  const inputs=settings.map(([title,first,second],i)=>{
+    const field=document.createElement("label"),select=document.createElement("select");
+    select.add(new Option(first,"0"));
+    select.add(new Option(second,"1"));
+    select.selectedIndex=Number((solved & 16) ? i!==1 : i===1);
+    select.onchange=clearFeedback;
+    field.append(title,select);
+    $("choices").append(field);
+    return select;
+  });
+  const run=document.createElement("button");
+  run.className="primary";
+  run.textContent="Run 12 tests";
+  $("choices").append(run);
+  run.onclick=()=>{
+    const [dates,anyDesk,abstain]=inputs.map(s=>s.selectedIndex);
+    const failures=[];
+    const list=$("audit").querySelector("ol");
+    list.replaceChildren();
+    $("audit").hidden=false;
+    $("audit").open=false;
+    for(const c of data.cases){
+      let pool=data.film;
+      if(dates) pool=pool.filter(p=>active(data.docs[p.doc],c.on));
+      if(!anyDesk && c.desk) pool=pool.filter(p=>allowed(data.docs[p.doc],c.desk));
+      const matches=pool.filter(p=>p.topic===c.topic);
+      const ask=!anyDesk && !c.desk && matches.some(p=>data.docs[p.doc].desk!=="*");
+      const p=ask?null:best(c.question,matches.length || abstain ? matches : pool);
+      const result={action:ask?"clarify":p?"answer":"abstain",p};
+      const ok=grade(c,result);
+      const expected=explain(c.doc||c.action);
+      const got=explain(p?.doc||result.action);
+      const test=c.question+" "+fmt(c.on)+" · "+(c.desk||"Desk unknown")+".";
+      const answer=p?.quote || (ask?"Which desk?":"No matching evidence.");
+      const row=document.createElement("li");
+      const heading=document.createElement("strong");
+      heading.textContent=(ok?"Pass · ":"Try again · ")+test;
+      row.append(heading,answer+" ("+got+")");
+      if(!ok){
+        row.className="failed";
+        row.append(" Expected "+expected+".");
+        failures.push(test+" Pip chose "+got+". We needed "+expected+".");
+      }
+      list.append(row);
+    }
+    const score=(data.cases.length-failures.length)+" of "+data.cases.length+" passed";
+    if(!failures.length){
+      tell(score,"Pip found nine supported answers, asked one follow-up and declined to guess twice. These checks cover our little handbook. A new rule needs a new test.",true);
+      return;
+    }
+    const issue=!dates?"Look at the dates on the pages.":anyDesk?"Check which desk the question is about.":"Pip guessed when the handbook had no answer.";
+    tell(score,failures[0]+" "+issue,false);
+  };
+}
+function show(i,step=0,focus=true){
+  current=i;
+  part=step;
+  const scene=cases[i][step];
+  $("speaker").textContent=scene.speaker||"Pip says";
+  $("claim").textContent="“"+scene.claim+"”";
+  $("caseTitle").textContent=scene.title;
+  $("brief").textContent=scene.brief;
+  $("question").textContent=scene.question;
+  const pickSource = i===3 && step===1;
+  $("clues").replaceChildren(...(pickSource?[]:scene.clues).map(text=>{
+    const p=document.createElement("p");
+    p.textContent=text;
+    return p;
+  }));
+  $("choices").replaceChildren();
+  $("hint").open=false;
+  $("hint").querySelector("p").textContent=scene.hint;
+  $("confirm").hidden=true;
+  clearFeedback();
+  $("choices").classList.toggle("pockets",i===0);
+  $("choices").classList.toggle("notes",pickSource);
+  if(i===4)build();
+  else for(const [name,error] of scene.answers){
+    const b=document.createElement("button");
+    b.textContent=pickSource?scene.clues[$("choices").childElementCount]:name;
+    b.onclick=()=>{
+      clearFeedback();
+      if(!error && (i===0 || i===1 || (i===2 && step===1))){
+        const clue=$("clues").children[i===1 && step===1?0:1];
+        const mark=document.createElement("mark");
+        mark.textContent=clue.textContent;
+        clue.replaceChildren(mark);
+      }
+      for(const choice of $("choices").children)choice.setAttribute("aria-pressed",String(choice===b));
+      tell(error?"Look again":scene.win,error||scene.why,!error);
+    };
+    $("choices").append(b);
+  }
+  update();
+  if(focus){
+    $("caseTitle").focus({preventScroll:true});
+    $("strip").scrollIntoView({block:"start"});
+  }
+}
+tabs.forEach((button,i)=>button.onclick=()=>show(i));
+$("next").onclick=()=>{
+  if(part+1<cases[current].length)show(current,part+1);
+  else if(solved===31)move($("end"));
+  else show(tabs.findIndex((_,i)=>!(solved & (1<<i))));
+};
+$("restart").onclick=()=>{$("confirm").hidden=false;move($("cancel"));};
+$("cancel").onclick=()=>{$("confirm").hidden=true;$("restart").focus();};
+$("clear").onclick=()=>{solved=0;show(0);};
+$("game").hidden=false;
+show(current,0,false);
+
+})();</script>
+</body></html>

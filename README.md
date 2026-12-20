@@ -8,6 +8,8 @@ A film crew asks when to return a projector to the Loft on 21 March 2025. The wi
 
 ## Practice in your browser
 
+**[Play AI Detective](https://sumit6597.github.io/rag-citation-evaluation/ai-detective.html)**. Help a film club check five cases, from a missing lens cap to an unsupported insurance claim. Make rules for a lookup assistant, run the 12 tests, then keep an offline copy. No code or account required.
+
 [Catch a one-day refund bug](https://sumit6597.github.io/rag-citation-evaluation/rag-playground.html) or [fix a citation that opens the wrong handbook](https://sumit6597.github.io/rag-citation-evaluation/rag-citation-playground.html). Predict the failure, choose a fix and see every test result. Both exercises run in your browser without an account or API key.
 
 ## Run the example

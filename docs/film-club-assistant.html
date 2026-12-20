@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My film club assistant | AI Detective project</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+body{background:#f7faf6;color:#12213a;font:17px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:680px;padding:22px 5%;margin:auto}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;letter-spacing:-.04em}
+label{display:block;font-weight:bold;margin:15px 0}
+select,input{display:block;width:100%;min-width:0;background:white;color:inherit;border:2px solid #104950;font:inherit;border-radius:9px;padding:11px}
+select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #234ada;outline-offset:3px}
+section{padding:20px;background:#104950;color:white;border-radius:16px}
+h2{margin:0}
+#source{color:#a0f1db;font-size:15px}
+summary{padding:16px 0;cursor:pointer;font-weight:700}
+</style></head>
+<body><main>
+<h1>My film club assistant</h1>
+<p>Change the question, date or desk. I search four sample documents stored in this file. I can quote a rule, ask for a desk or say when I can’t find evidence.</p>
+<noscript>Open this file in a browser with JavaScript enabled to run the search.</noscript>
+<label>Question<select id="topic">
+<option value="last-show">When is the projector due?</option>
+<option value="pier-cards">Where do memory cards go?</option>
+<option value="orange-pocket">Where is the LX-4 lens cap?</option>
+<option value="cable-bag">What’s in the cable pouch?</option>
+<option value="one-more-day">Can I extend a loan?</option>
+<option value="slate-label">Which label goes on the slate?</option>
+<option value="rain-check">Is rain damage covered?</option>
+</select></label>
+<label>Loan date<input type="date" id="date" value="2025-03-21" required></label>
+<label>Desk<select id="desk"><option>Loft</option><option>Pier</option><option value="">Unknown</option></select></label>
+<section aria-live="polite" aria-atomic="true"><h2 id="action"></h2><p id="answer"></p><div id="source"></div></section>
+<details><summary>How does my assistant work?</summary>
+<p>Each question has a topic. First I pick matching passages that apply on the loan date. I ask which desk if the rules depend on it. Then I rank the remaining passages by word matches and show the winning sentence with its source. A shared packing rule works at either desk.</p>
+<p>Try the Loft on February 28 and March 1, 2025. Then switch to Pier. A different rule should win each time. The rain question has no source in these documents.</p>
+<p>This project uses a small search algorithm, no network or generative model. The handbook is fictional.</p></details>
+</main>
+<script>(()=>{"use strict";
+const data={"cases":[{"id":"last-show","slice":"current","question":"What is the Moonbeam projector return time on the final loan day?","topic":"moonbeam-return","desk":"Loft","on":"2025-03-21","action":"answer","doc":"loft-spring","quote":"Bring the Moonbeam back to the Loft by 20:00 on the last day of the loan."},{"id":"archive-night","slice":"historical","question":"What is the Moonbeam projector return time on the final loan day?","topic":"moonbeam-return","desk":"Loft","on":"2025-02-28","action":"answer","doc":"loft-winter","quote":"The Moonbeam projector return time is 18:00 on the final loan day."},{"id":"changeover","slice":"boundary","question":"When is the Moonbeam due back?","topic":"moonbeam-return","desk":"Loft","on":"2025-03-01","action":"answer","doc":"loft-spring","quote":"Bring the Moonbeam back to the Loft by 20:00 on the last day of the loan."},{"id":"pier-screen","slice":"sibling-desk","question":"What is the Moonbeam projector return time on the final loan day?","topic":"moonbeam-return","desk":"Pier","on":"2025-03-21","action":"answer","doc":"pier","quote":"The Pier accepts Moonbeam returns until 16:00 on the last day."},{"id":"which-desk","slice":"needs-detail","question":"What is the Moonbeam projector return time?","topic":"moonbeam-return","desk":null,"on":"2025-03-21","action":"clarify"},{"id":"before-print","slice":"no-valid-edition","question":"What was the Loft deadline for returning the Moonbeam on that date?","topic":"moonbeam-return","desk":"Loft","on":"2024-12-31","action":"abstain"},{"id":"cable-bag","slice":"shared-rule","question":"What goes in the cable pouch?","topic":"cable-pouch","desk":null,"on":"2025-03-21","action":"answer","doc":"packing-list","quote":"Pack two HDMI leads and one blue USB adapter in the cable pouch."},{"id":"one-more-day","slice":"shared-rule","question":"How do I request a loan extension?","topic":"loan-extension","desk":"Pier","on":"2025-03-21","action":"answer","doc":"packing-list","quote":"Request one extra loan day in the booking log before the original return time."},{"id":"orange-pocket","slice":"exact-identifier","question":"Which pocket holds the LX-4 lens cap?","topic":"cap-storage","desk":"Loft","on":"2025-03-21","action":"answer","doc":"packing-list","quote":"The LX-4 lens cap goes in the orange pocket of its case."},{"id":"pier-cards","slice":"identical-text","question":"Where do I leave memory cards?","topic":"memory-cards","desk":"Pier","on":"2025-03-21","action":"answer","doc":"pier","quote":"Leave memory cards in a numbered sleeve at the desk."},{"id":"rain-check","slice":"missing-rule","question":"Does insurance cover a Moonbeam projector returned in the rain?","topic":"rain-insurance","desk":"Loft","on":"2025-03-21","action":"abstain"},{"id":"slate-label","slice":"unicode-span","question":"Which paper label goes on the clapperboard?","topic":"slate-label","desk":null,"on":"2025-03-21","action":"answer","doc":"packing-list","quote":"The clapperboard marked 🎬 takes the paper label reading Take Two."}],"film":[{"doc":"loft-winter","topic":"moonbeam-return","start":48,"end":114,"quote":"The Moonbeam projector return time is 18:00 on the final loan day."},{"doc":"loft-winter","topic":"memory-cards","start":133,"end":185,"quote":"Leave memory cards in a numbered sleeve at the desk."},{"doc":"loft-spring","topic":"moonbeam-return","start":48,"end":121,"quote":"Bring the Moonbeam back to the Loft by 20:00 on the last day of the loan."},{"doc":"loft-spring","topic":"memory-cards","start":140,"end":192,"quote":"Leave memory cards in a numbered sleeve at the desk."},{"doc":"pier","topic":"moonbeam-return","start":42,"end":104,"quote":"The Pier accepts Moonbeam returns until 16:00 on the last day."},{"doc":"pier","topic":"memory-cards","start":123,"end":175,"quote":"Leave memory cards in a numbered sleeve at the desk."},{"doc":"packing-list","topic":"cable-pouch","start":52,"end":116,"quote":"Pack two HDMI leads and one blue USB adapter in the cable pouch."},{"doc":"packing-list","topic":"loan-extension","start":137,"end":215,"quote":"Request one extra loan day in the booking log before the original return time."},{"doc":"packing-list","topic":"cap-storage","start":233,"end":288,"quote":"The MB-2 lens cap goes in the green pocket of its case."},{"doc":"packing-list","topic":"cap-storage","start":290,"end":346,"quote":"The LX-4 lens cap goes in the orange pocket of its case."},{"doc":"packing-list","topic":"slate-label","start":364,"end":429,"quote":"The clapperboard marked 🎬 takes the paper label reading Take Two."}],"stop":["a","an","and","are","at","by","do","does","for","from","how","i","in","is","it","of","on","the","to","what","when","where","which","with"],"docs":{"loft-winter":{"id":"loft-winter","text":"# Loft desk winter edition\n\n## Moonbeam return\n\nThe Moonbeam projector return time is 18:00 on the final loan day.\n\n## Memory cards\n\nLeave memory cards in a numbered sleeve at the desk.\n","digest":"2b4b854bcb5f52d9c58861c4a66c45d3a97d9fc782dd2214dc7dffc93ef8e236","desk":"Loft","from":"2025-01-01","until":"2025-03-01"},"loft-spring":{"id":"loft-spring","text":"# Loft desk spring edition\n\n## Moonbeam return\n\nBring the Moonbeam back to the Loft by 20:00 on the last day of the loan.\n\n## Memory cards\n\nLeave memory cards in a numbered sleeve at the desk.\n","digest":"ac7f7d3331676e28af567295de6e09bf80d457649a8667af75de4854b48617a1","desk":"Loft","from":"2025-03-01","until":null},"pier":{"id":"pier","text":"# Pier desk handbook\n\n## Moonbeam return\n\nThe Pier accepts Moonbeam returns until 16:00 on the last day.\n\n## Memory cards\n\nLeave memory cards in a numbered sleeve at the desk.\n","digest":"32db7510660ec7a31d7e81e2681541f1fffc94c6fb79551b4bc796be84ec8a96","desk":"Pier","from":"2025-01-01","until":null},"packing-list":{"id":"packing-list","text":"# Packing list and desk procedures\n\n## Cable pouch\n\nPack two HDMI leads and one blue USB adapter in the cable pouch.\n\n## Loan extension\n\nRequest one extra loan day in the booking log before the original return time.\n\n## Cap storage\n\nThe MB-2 lens cap goes in the green pocket of its case.\n\nThe LX-4 lens cap goes in the orange pocket of its case.\n\n## Slate label\n\nThe clapperboard marked 🎬 takes the paper label reading Take Two.\n","digest":"aa262aacdd7d8015eb9683e7de927dd9f9fbc0706032b291873d6fa79133d0f1","desk":"*","from":"2025-01-01","until":null}}};
+const $ = id => document.getElementById(id);
+const announce = action => document.dispatchEvent(new CustomEvent("citationlab",{detail:{action}}));
+const stop = new Set(data.stop);
+const terms = text => (text.toLowerCase().match(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu)||[]).filter(t=>!stop.has(t));
+const active = (d,on) => d.from <= on && (!d.until || on < d.until);
+const allowed = (d,desk) => d.desk==="*" || d.desk===desk;
+const exact = p => [...data.docs[p.doc].text].slice(p.start,p.end).join("")===p.quote;
+const fmt = d => new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+const esc = t => String(t).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const windowText = d => (d.desk==="*"?"All desks":d.desk)+" · "+(d.until?fmt(d.from)+" to "+fmt(new Date(Date.parse(d.until)-86400000).toISOString().slice(0,10)):"From "+fmt(d.from));
+
+// The free lab computes BM25 statistics after filtering the candidate pool.
+function best(question, pool){
+  if(!pool.length) return null;
+  const query = new Set(terms(question));
+  const bags = pool.map(p=>terms(p.quote+" "+p.topic.replaceAll("-"," ")));
+  const mean = bags.reduce((sum,b)=>sum+b.length,0)/bags.length || 1;
+  let high=0, winner=null;
+  pool.forEach((p,i)=>{
+    const bag=bags[i];
+    let score=0;
+    for(const word of [...query].sort()){
+      const tf=bag.filter(t=>t===word).length;
+      if(!tf) continue;
+      const df=bags.filter(b=>b.includes(word)).length;
+      score+=Math.log1p((pool.length-df+.5)/(df+.5))*tf*2.2/(tf+1.2*(.25+.75*bag.length/mean));
+    }
+    if(score>high || (winner && high===score && (p.doc<winner.doc || (p.doc===winner.doc && p.start<winner.start)))){
+      high=score; winner=p;
+    }
+  });
+  return winner;
+}
+function predict(c,scoped,bank=data.billing){
+  let pool=bank.filter(p=>p.topic===c.topic);
+  if(scoped){
+    pool=pool.filter(p=>active(data.docs[p.doc],c.on));
+    if(!c.desk && pool.some(p=>data.docs[p.doc].desk!=="*")) return {action:"clarify"};
+    pool=pool.filter(p=>allowed(data.docs[p.doc],c.desk));
+  }
+  const p=best(c.question,pool);
+  return p?{action:"answer",p}:{action:"abstain"};
+}
+function grade(c,r){
+  if(r.action!==c.action) return false;
+  if(!r.p) return true;
+  const p=r.p,d=data.docs[p.doc];
+  return p.doc===c.doc && p.quote===c.quote && exact(p) && active(d,c.on) && allowed(d,c.desk);
+}
+
+function answer(){
+  const on=$("date").value, desk=$("desk").value;
+  const c={...data.cases.find(c=>c.id===$("topic").value),on,desk};
+  const r=on && $("date").validity.valid && on.length===10 ? predict(c,true,data.film):{action:"date"};
+  $("action").textContent={answer:"Handbook match",clarify:"One more question",abstain:"No evidence",date:"Check the date"}[r.action];
+  $("answer").textContent=r.p?.quote || {clarify:"Which desk lent the equipment, Loft or Pier?",abstain:"I don’t have a matching rule for this question and date. Ask the club for a current source.",date:"Enter a valid four-digit year, month and day."}[r.action];
+  $("source").textContent=r.p?r.p.doc+".md · "+windowText(data.docs[r.p.doc]):"";
+}
+for(const id of ["topic","desk","date"])$(id).oninput=answer;
+answer();
+})();</script></body></html>
