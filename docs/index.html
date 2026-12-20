@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG citation evaluation demo &amp; FastAPI starter kit | Atlancey</title>
+<meta name="description" content="Try a RAG evaluation in your browser. See how the wrong policy edition passes a quote check, then filter by date and desk. Download the free Python lab.">
+<link rel="canonical" href="https://sumit6597.github.io/rag-citation-evaluation/">
+<meta property="og:title" content="Your AI found the exact quote. It still gave the wrong answer.">
+<meta property="og:description" content="Change the policy date and watch 14 days become 21. Run a small RAG test in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://sumit6597.github.io/rag-citation-evaluation/">
+<meta property="og:image" content="https://sumit6597.github.io/rag-citation-evaluation/social.png"><meta name="twitter:card" content="summary_large_image">
+<!-- schema --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Production RAG Starter Kit","brand":{"@type":"Brand","name":"Atlancey"},"image":"https://sumit6597.github.io/rag-citation-evaluation/social.png","description":"Local FastAPI and pgvector starter with date and desk filtering, source replay and regression tests.","offers":{"@type":"Offer","url":"https://atlancey.gumroad.com/l/whcocj","price":"49.00","priceCurrency":"USD"}}</script><!-- end schema -->
+<style>*{box-sizing:border-box}
+:root{--dark:0;--ink:#12213a;--paper:#f8f9fc;--panel:white;--muted:#526079;--line:#d6ddea;--blue:#264fee;--rose:#fff4f2;--red:#ac3529;--mint:#e9faf3;--green:#07684d;--grid:#d8dfee;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--dark:1;--ink:#f0f4ff;--paper:#0c1320;--panel:#131e2e;--muted:#b3bfd4;--line:#31425b;--blue:#98afff;--rose:#33222b;--red:#ffac9c;--mint:#12352f;--green:#7becbf;--grid:#263248;color-scheme:dark}}
+:root[data-theme=dark]{--dark:1;--ink:#f0f4ff;--paper:#0c1320;--panel:#131e2e;--muted:#b3bfd4;--line:#31425b;--blue:#98afff;--rose:#33222b;--red:#ffac9c;--mint:#12352f;--green:#7becbf;--grid:#263248;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding:26px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:absolute;top:66px;width:100%;height:520px;pointer-events:none;z-index:-1;background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,#000,transparent 37%,transparent 63%,#000),linear-gradient(#000,transparent);mask-composite:intersect;opacity:.65}
+a{color:var(--blue);text-underline-offset:4px}
+a:hover,button:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit}
+button,select,input[type=date]{cursor:pointer}
+button{border:0;background:none;padding:0;color:var(--blue);font-size:14px;font-weight:600;min-height:32px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1104px,92%);margin-inline:auto}
+.skip{position:absolute;top:-6rem;left:5%;padding:10px;background:var(--panel);z-index:10}.skip:focus{top:5px}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+nav,footer,.bar,.meter,.inspect,.end div,.logo,.btn,.jump,.card h3,#cases{display:flex;align-items:center}
+nav{height:66px;gap:23px}nav a,.logo,.btn,.jump,.links a{text-decoration:none}
+.logo{margin-right:auto;font-size:21px;letter-spacing:-.8px;font-weight:700;color:var(--ink);gap:12px}
+.logo i{position:relative;display:block;width:24px;height:26px;background:#264fee;box-shadow:-4px 4px 0 #8ce9c3;border-radius:3px;transform:skewY(-9deg)}
+.logo i:after{content:"";display:block;position:absolute;width:11px;height:5px;left:6px;top:7px;border-bottom:3px solid white;border-left:3px solid white;transform:rotate(-45deg)}
+.quiet{font-size:14px;color:var(--ink)}
+#theme{height:36px;width:36px;line-height:1;font-size:21px;border:1px solid var(--line);border-radius:100%;color:var(--ink)}
+.btn{display:inline-flex;justify-content:center;text-align:center;background:#264fee;color:white;font-size:15px;line-height:1.25;letter-spacing:-.15px;font-weight:600;min-height:46px;padding:12px 19px;border-radius:9px;border:1px solid transparent;transition:transform .2s,box-shadow .2s}
+nav .btn{font-size:14px;min-height:39px;padding:9px 16px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 14px #2448e32e;text-decoration:none}
+.light{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.hero{text-align:center;padding:49px 0 29px}
+.eyebrow,.termhead,.sub,.fine,.flow li,.bar h2,pre,#digest,code{font-family:var(--mono)}
+.eyebrow,.termhead,.sub{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;font-weight:600}
+.eyebrow{color:var(--blue);margin-bottom:13px}
+h1,h2,h3,p,blockquote,pre{margin:0}
+h1{font-size:clamp(38px,5.25vw,71px);line-height:1.025;letter-spacing:-.058em;text-wrap:balance;font-weight:650}
+em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.06em;color:var(--blue)}
+p{margin:15px 0;color:var(--muted);max-width:68ch}
+.hero p{margin:17px auto 10px;font-size:18px;max-width:790px;text-wrap:balance}
+.jump{display:inline-flex;gap:9px;font-weight:600;font-size:15px;padding:4px 10px}
+.jump span{font-size:19px}
+.bench{background:var(--panel);border:1px solid var(--line);border-radius:19px;box-shadow:0 14px 45px #12213a0d,0 3px 6px #12213a07;overflow:hidden}
+.bar{gap:13px;padding:11px 24px;border-bottom:1px solid var(--line)}
+.bar h2{font-size:14px;font-weight:600;letter-spacing:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:100%;background:#0aab7b;box-shadow:0 0 0 4px #16b8861a;margin-right:9px}
+.sub{font-size:11px;color:var(--muted);font-weight:400;border-left:1px solid var(--line);padding-left:13px}
+#share{margin-left:auto}
+#shareMsg:not(:empty){padding:8px 24px;font-size:14px}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) 167px 139px 142px;gap:13px;padding:17px 22px 0}
+label{font-size:13px;color:var(--muted);font-weight:500;min-width:0}
+select,input{display:block;appearance:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;font:500 15px/1.2 "Helvetica Neue",Arial,sans-serif;min-width:0;width:100%;height:43px;padding:0 9px;margin-top:5px;color:var(--ink)}
+.question select{font-weight:600}
+#cases{gap:6px 9px;flex-wrap:wrap;padding:10px 23px 14px;color:var(--muted);font-size:13px}
+#cases button{font-weight:500;font-size:13px;padding:2px 10px;border-radius:20px;min-height:29px;border:1px solid var(--line);color:var(--ink)}
+#cases button:hover{background:var(--paper)}
+#results{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:12px;padding:0 16px}
+.card{border-radius:12px;background:var(--paper);padding:20px 23px 12px;display:flex;flex-direction:column;min-width:0;animation:appear .26s ease-out}
+@keyframes appear{from{transform:translateY(3px);opacity:.65}}
+.good{background:var(--mint);--status:var(--green)}.bad{background:var(--rose);--status:var(--red)}
+.card h3,.meter,.inspect,footer{justify-content:space-between;gap:9px}
+.card h3{font-size:15px;letter-spacing:0}
+.card h3 span{font-size:14px;color:var(--status)}
+.card strong{font-size:clamp(37px,4vw,57px);line-height:1.2;padding:5px 0 8px;letter-spacing:-.05em}
+.card blockquote{font:19px/1.34 Georgia,serif;flex:1}
+.fine{font-size:12px;overflow-wrap:anywhere;margin:16px 0 10px;color:var(--muted)}
+.inspect{border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent);padding-top:7px;font-size:13px;flex-wrap:wrap}
+.inspect button{color:var(--ink);font-size:13px}
+.lesson{font-size:15px;padding:18px 24px;text-align:center;font-weight:500;text-wrap:balance}
+.note,small{color:var(--muted);font-size:14px;display:block}
+.note{text-align:center;margin:16px auto 48px;font-size:13px;max-width:86ch}
+dialog{padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);width:min(94%,650px);box-shadow:0 30px 90px #0013343b}
+dialog::backdrop{background:#06122f96;backdrop-filter:blur(4px)}
+dialog form{float:right}dialog h2{font-size:27px;clear:both}
+dialog pre{padding:22px;background:var(--paper);border-radius:9px}
+mark{background:#bdffda;color:#12213a}
+#digest{font-size:13px;overflow-wrap:anywhere;margin-top:18px;color:var(--muted)}
+.split,.block,.end{border-top:1px solid var(--line);padding:74px 0}
+.split{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:9%;align-items:start}
+h2{font-size:clamp(32px,3.5vw,48px);letter-spacing:-.048em;line-height:1.08;text-wrap:balance}
+h3{font-size:21px;color:var(--ink);letter-spacing:-.025em;line-height:1.3;margin-bottom:5px}
+.terminal,.scores{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;min-width:0}
+.terminal{background:#101e36;color:#fff;border:0}
+.terminal .btn{background:#bdffda;color:#12213a}
+.termhead{color:#b9c9ef;border-bottom:1px solid #ffffff30;padding-bottom:15px;margin-bottom:20px;letter-spacing:.8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.72;margin:20px 0}
+.terminal pre:last-child{margin-bottom:0}
+.pass{color:#bdffda}.fail{color:#ffb5a8}
+.meter strong{font-size:28px;letter-spacing:-1px}
+progress{width:100%;height:11px;display:block;accent-color:#264fee;margin:6px 0 21px}
+#plainBar{accent-color:#d06053}
+#evaluated{font-size:14px;margin-bottom:0}
+.metrics,.flow{display:grid;grid-template-columns:repeat(4,1fr);margin:32px 0;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:15px;overflow:hidden;padding:0;list-style:none}
+.metrics div,.flow li{background:var(--panel);padding:22px;font-size:15px}
+.metrics strong,.flow strong{display:block;color:var(--ink);font-size:38px;letter-spacing:-.04em}
+.flow{counter-reset:stage}
+.flow li{color:var(--muted);font-size:14px;counter-increment:stage}
+.flow li:before{content:"0" counter(stage) " → ";color:var(--blue)}
+.flow strong{font:600 22px "Helvetica Neue",Arial,sans-serif;margin:14px 0 8px}
+.rows>div{padding-bottom:15px;color:var(--muted)}
+.rows>div+div,.links a,details{border-top:1px solid var(--line);padding-top:17px}
+.links a{display:flex;justify-content:space-between;gap:15px;padding:16px 0;font-weight:500;color:var(--ink)}
+.links a span{color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:26px 0;text-align:left}
+td,th{border-bottom:1px solid var(--line);padding:15px 12px;overflow-wrap:anywhere}
+thead{background:var(--panel)}
+td:last-child{color:var(--green);font-weight:500}
+.scores table,.scores small{font-size:12px}
+.scores th,.scores td{padding:9px 3px}
+summary{cursor:pointer;font-weight:600}
+details{padding:16px 0}
+.end{text-align:center}.end div{margin-top:26px;justify-content:center;flex-wrap:wrap;gap:12px}
+footer{border-top:1px solid var(--line);padding:28px 0 45px;font-size:14px}
+@media(max-width:1040px){
+.controls{grid-template-columns:1.4fr 1fr 1fr}.question{grid-column:1/-1}.split{gap:5%}
+.metrics,.flow{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+nav{gap:12px}.quiet{display:none}.wrap{width:93%}
+.hero{padding:36px 0 20px}.hero p{font-size:16px;max-width:440px}.split{display:block}.split,.block,.end{padding:43px 0}.split>div+div{margin-top:23px}
+#results{padding:0 10px;gap:8px}.card{padding:15px 13px 9px}.card blockquote{font-size:17px}.fine{font-size:11px}.card h3{flex-wrap:wrap}.inspect{gap:2px}.bar,.controls,#cases{padding-inline:15px}
+}
+@media(max-width:600px){
+body{font-size:16px}.logo{font-size:17px;gap:8px}.logo i{width:19px;height:22px;box-shadow:-3px 3px 0 #8ce9c3}.logo i:after{left:4px;top:5px;width:10px;height:4px}
+nav{gap:7px;height:60px}nav .btn{font-size:12px;padding:9px 10px;min-height:36px}#theme{width:32px;height:32px;font-size:18px}
+.eyebrow{font-size:10.5px;letter-spacing:.9px}
+h1{font-size:clamp(29px,8.9vw,45px);line-height:1.04}.hero{padding:28px 0 14px}.hero p{font-size:15px;margin:12px auto 6px}
+.bar{padding-block:7px}.bar h2{font-size:13px}.sub{display:none}
+.controls{grid-template-columns:1.35fr 1fr 1fr;gap:9px 6px;padding:10px 11px 0}
+input,select{font-size:14px;padding:0 3px;height:40px}
+label{font-size:12px}.question select{font-size:14px;white-space:normal;height:56px;padding:4px 6px}
+#cases{gap:4px;padding:10px}#cases span{display:none}#cases button{font-size:12px;padding:4px 7px}
+.card h3{font-size:13px;line-height:1.2;display:block}.card h3 span{display:block;margin-top:6px;font-size:12px}
+.card strong{font-size:clamp(24px,7.1vw,36px);padding:4px 0 8px}.card blockquote{font-size:16px}.card{padding:14px 10px 8px}.fine{margin:12px 0 8px}.inspect,.inspect button{font-size:12px}
+.lesson{padding:13px;font-size:14px}.note{margin:12px auto 28px;font-size:12px}
+.terminal,.scores{padding:17px}.metrics div,.flow li{padding:14px;font-size:13px}.metrics strong{font-size:29px}.flow strong{font-size:19px}
+th,td{padding:10px 5px;font-size:13px}.scores th,.scores td,.scores small{font-size:11px}
+footer{font-size:12px}
+}
+@media(max-width:374px){nav .btn{max-width:118px;padding:6px}.controls{grid-template-columns:1fr 1fr}.controls label:nth-child(2){grid-column:1/-1}#results{padding:0 6px;gap:5px}.card{padding:11px 7px}.card blockquote{font-size:15px}.inspect button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#filmResults>div{margin-top:10px;border-radius:10px;padding:12px 15px;font-size:14px}
+#filmResults b{color:var(--status)}
+#filmResults blockquote{font:17px/1.35 Georgia,serif;margin:4px 0}
+.end p{margin:14px auto}
+@media(max-width:600px){h1{font-size:clamp(26px,8.6vw,44px)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to demo</a>
+<header><nav class="wrap" aria-label="Main">
+<a class="logo" href="#top"><i aria-hidden="true"></i>Citation Lab</a>
+<a href="#lab" class="quiet">Free lab</a>
+<button type="button" id="theme" title="Switch theme" aria-label="Switch theme">☾</button>
+<a class="btn buy" data-track="paid" href="https://atlancey.gumroad.com/l/whcocj">Get the Starter Kit — $49</a>
+</nav></header>
+<main id="top">
+<div class="hero wrap">
+<div class="eyebrow">Production RAG Starter Kit · by Atlancey</div>
+<h1>Your AI found the exact quote.<br>It still gave the <em>wrong&nbsp;answer.</em></h1>
+<p>One customer. Two refund policies. See why a perfect citation can still cost someone seven days.</p>
+<a class="jump" href="#demo">Try the Free Demo <span aria-hidden="true">↓</span></a>
+</div>
+<section id="demo" class="wrap" aria-labelledby="demo-title">
+<div class="bench">
+<div class="bar"><h2 id="demo-title"><span class="dot"></span> Billing desk</h2><span class="sub">Local demo</span><button id="share" type="button">Share case ↗</button></div>
+<div id="shareMsg" role="status"></div>
+<div class="controls">
+<label class="question">Example question<select id="question"><option value="0">What is the annual plan refund window after purchase?</option><option value="1">When do removed seats stop renewing?</option><option value="2">Can I pay in cryptocurrency?</option></select></label>
+<label>Policy date<input type="date" id="date" value="2025-04-03" min="2024-01-01" max="2030-12-31" required></label>
+<label>Support desk<select id="desk"><option>North</option><option>South</option><option value="">Missing</option></select></label>
+<label>Retrieval<select id="mode"><option value="both">Compare</option><option value="plain">Unfiltered</option><option value="scoped">Scoped</option></select></label>
+</div>
+<div id="cases" aria-label="Quick examples"><span>Try</span><button data-case="winter">Mar 31</button><button data-case="spring">Apr 1</button><button data-case="south">South</button><button data-case="missing">No desk</button><button data-case="unknown">Unsupported</button></div>
+<noscript>Enable JavaScript to change the example. On April 3 in North, the expired policy says 14 days and the active one says 21.</noscript>
+<div id="results" aria-live="polite"></div>
+<div class="lesson" id="why"></div>
+</div>
+<small class="note">Runs in this tab using four sample documents and the free lab’s BM25 method. No model, server or account. These fictional rules are separate from the store’s refund terms.</small>
+<dialog id="source" aria-labelledby="source-title"><form method="dialog"><button aria-label="Close citation">Close ×</button></form><div class="eyebrow">Source replay</div><h2 id="source-title"></h2><p id="metadata"></p><pre id="excerpt"></pre><div id="digest"></div><p id="verdict"></p></dialog>
+</section>
+<section id="regression" class="wrap split">
+<div><div class="eyebrow">01 / Regression</div><h2>Catch it on the next build.</h2><p>Pin the expected edition and quote for North on April 3. Run the broken lookup, add the scope rule and try the same test again.</p></div>
+<div class="terminal"><div class="termhead">billing-current · fixed test input</div><pre id="trial" aria-live="polite"></pre><button class="btn" id="step">Show failed regression test</button></div>
+</section>
+<section class="wrap split" id="lab">
+<div><div class="eyebrow">02 / Free Film-Desk Lab</div><h2>Is the projector due at 18:00 or 20:00?</h2><p>The Loft changed its return time in spring. Check both retrievers on 12 labeled cases, including old loans, missing desks and unsupported questions.</p>
+<div id="film"><label>Moonbeam projector · Loft<select id="season"><option value="2025-03-21">March 21, 2025 · Spring</option><option value="2025-02-28">February 28, 2025 · Winter</option></select></label><div id="filmResults" aria-live="polite"></div></div><p><a class="btn light" data-track="free" href="https://atlancey.gumroad.com/l/oyhuvf">Get the free Film-Desk Lab ↗</a></p><small>Python 3.10+ · standard library only · pay what you want, including $0</small></div>
+<div class="scores"><div class="meter">Plain retrieval <strong id="plainScore">7/12</strong></div><progress id="plainBar" aria-label="Plain passes" value="7" max="12"></progress>
+<div class="meter">Scoped retrieval <strong id="scopedScore">12/12</strong></div><progress id="scopedBar" aria-label="Scoped passes" value="12" max="12"></progress>
+<button class="btn" id="eval">Run the evaluation</button><p id="evaluated" role="status">Python fixture scores. Rerun in your browser.</p><div id="rows"></div></div>
+</section>
+<!-- full -->
+<section id="proof" class="wrap block">
+<div class="eyebrow">03 / Release evidence</div><h2>What has actually been checked?</h2>
+<div class="metrics"><div><strong>101.5 s</strong>First verified Docker answer</div><div><strong>7/7</strong>Billing API cases</div><div><strong>24/24</strong>Filtered neighbors matched exact search</div><div><strong>3/3</strong>Offline generation checks</div></div>
+<p>One December 19, 2026 run of v1 on PostgreSQL 17.8 and pgvector 0.8.1. This run used the original ZIP, before the guide and packaging revisions. The 24-neighbor check used 1,024 fixture passages. Timing varies with image downloads and hardware. These examples say nothing about accuracy on your files. Paid-model verification is pending.</p>
+</section>
+<section class="wrap split" id="kit">
+<div><div class="eyebrow">04 / The $49 kit</div><h2>Take the test to your own support desk.</h2><p>Start with the same billing policy. Then import Markdown, TXT or text PDFs. Add a manifest to tell the service which edition applies to each desk and date.</p><p><a class="btn buy" data-track="paid" href="https://atlancey.gumroad.com/l/whcocj">Get the Starter Kit — $49</a></p></div>
+<div class="rows"><div><h3>Support automation</h3>Answer a ticket under the policy in force when the customer wrote in. Ask for the desk if the answer depends on it.</div><div><h3>Internal assistants</h3>Reproduce an earlier benefits rule without letting an archived handbook answer a current question.</div><div><h3>Consulting projects</h3>Turn a client’s rejected answer into a test they can run again at handoff.</div></div>
+</section>
+<section class="wrap block">
+<div class="eyebrow">05 / Architecture</div><h2>Follow an answer back to the file.</h2>
+<ol class="flow"><li>Import<strong>Local files</strong>Canonical text, offsets and editions</li><li>Retrieve<strong>pgvector</strong>Desk, date and hashed lexical vectors</li><li>Rank<strong>BM25</strong>Return the selected passage via FastAPI</li><li>Verify<strong>Source replay</strong>Check hash, span, desk and date</li></ol>
+<p>Feed reviewed mistakes back into the labeled cases. You own your documents and additions. You can read and modify every step of the included Python code.</p>
+</section>
+<section class="wrap split">
+<div><div class="eyebrow">06 / Quickstart</div><h2>Your first verified answer.</h2><p>Install Python 3.10+ and start Docker with Compose v2. Open a terminal beside <code>kit.py</code>. Use this bundled fixture before importing private documents.</p><small>The command creates local credentials and seeds the billing corpus. Reusing a corpus name replaces its active snapshot.</small></div>
+<div class="terminal"><div class="termhead">Recorded v1 result · December 19, 2026</div><pre><code id="command">python3 kit.py quickstart corpora/billing --corpus billing --question "What is the annual plan refund window after purchase?" --on 2025-04-03 --desk North --topic refund-window --budget-seconds 300</code></pre><button id="copy" class="btn">Copy command</button><pre class="pass">refund-spring · 21 days
+Source replay passed · 101.503 s</pre></div>
+</section>
+<section class="wrap block">
+<div class="eyebrow">07 / Choose your starting point</div><h2>When is the free lab enough?</h2>
+<p>The free lab works well for learning the failure and grading your own predictions. The kit saves you the work of connecting an importer, database, API and replay checks.</p>
+<table><thead><tr><th scope="col">Included</th><th scope="col">Free lab</th><th scope="col">Starter Kit</th></tr></thead><tbody>
+<tr><th scope="row">Film handbook and Python grader</th><td>Yes</td><td>Yes</td></tr>
+<tr><th scope="row">Use your own pipeline</th><td>Grade JSONL</td><td>Grade and serve</td></tr>
+<tr><th scope="row">Local imports and Docker API</th><td>—</td><td>FastAPI + pgvector</td></tr>
+<tr><th scope="row">Feedback to regression case</th><td>Manual labels</td><td>Built-in workflow</td></tr>
+<tr><th scope="row">Source guide, troubleshooting and updates</th><td>Lab guide</td><td>15 chapters + v1.x updates</td></tr>
+<tr><th scope="row">License</th><td>Run and adapt the lab</td><td>Commercial and client use</td></tr></tbody></table>
+<p>Already have a stack? <a href="https://github.com/pgvector/pgvector">pgvector</a> supplies PostgreSQL vector search and <a href="https://github.com/vibrantlabsai/ragas">Ragas</a> offers evaluation tools. Use those directly if you prefer to build the integration yourself.</p>
+</section>
+<section class="wrap split"><div><div class="eyebrow">08 / Field notes</div><h2>Read the engineering guides.</h2><p>I’m Sumit Kumar, the developer behind Atlancey. I built the lab so you can inspect the failed cases, run the grader and decide whether the full service fits your project.</p></div><div class="links"><a href="articles/rag-correct-quote-wrong-answer.html">Why a correct quote can still give the wrong answer <span aria-hidden="true">↗</span></a>
+<a href="articles/fastapi-pgvector-rag-api.html">Build a RAG API with FastAPI and pgvector <span aria-hidden="true">↗</span></a>
+<a href="articles/evaluate-rag-citations-python.html">Evaluate RAG citations in Python <span aria-hidden="true">↗</span></a>
+<a href="articles/prevent-outdated-rag-answers.html">Keep expired documents out of current answers <span aria-hidden="true">↗</span></a>
+<a href="articles/rag-regression-tests.html">Turn wrong answers into regression tests <span aria-hidden="true">↗</span></a>
+</div></section>
+<section class="wrap split" id="faq"><div><div class="eyebrow">09 / FAQ</div><h2>Before you buy.</h2></div><div>
+<details open><summary>Can I use this for a client?</summary><p>Yes. The perpetual license allows modification, internal systems, commercial apps, hosted services and client projects. Staff and contractors can work on your behalf. Clients may maintain integrated code. Standalone redistribution or resale requires written permission.</p></details>
+<details><summary>Do I need a model key?</summary><p>No. The default answer quotes a passage. Optional live generation requires your own provider account, may send data externally and can cost money.</p></details>
+<details><summary>Will it work on my documents?</summary><p>Test a small labeled set first. The retriever uses word overlap, so paraphrases can miss. Without edition metadata all files are shared and always active. Scanned pages need separate OCR or review.</p></details>
+<details><summary>Is this a hosted production service?</summary><p>It is editable starter code for one trusted workspace. It binds locally. Add your own authentication, tenant isolation, monitoring and operational controls before exposing a service.</p></details>
+<details><summary>What happens after checkout?</summary><p>Download the ZIP from Gumroad, unzip it and open START-HERE.md. All v1.x updates are included. For purchase help, reply to the Gumroad receipt. Check the store terms at checkout.</p></details>
+</div></section>
+<!-- end full -->
+<section class="wrap end"><h2>Test the answer before it reaches a customer.</h2><div><a class="btn light" href="#demo">Try the Free Demo</a> <a class="btn buy" data-track="paid" href="https://atlancey.gumroad.com/l/whcocj">Get the Starter Kit — $49</a></div></section>
+</main>
+<footer class="wrap"><span>© Atlancey · Sumit Kumar</span><a href="https://atlancey.gumroad.com/">Gumroad store ↗</a></footer>
+<script>(()=>{"use strict"; const data={"docs":{"refund-winter":{"id":"refund-winter","desk":"North","from":"2025-01-01","until":"2025-04-01","text":"## Refund window\n\nThe annual plan refund window is 14 days after purchase.\n\nUse the date on the first paid invoice as the purchase date. Pending authorizations do not start the clock.\n","digest":"fb97ec6583dc0ccc30a066e2d9211bdac5ee3c8924cf581128ec641a2c356d60"},"refund-spring":{"id":"refund-spring","desk":"North","from":"2025-04-01","until":null,"text":"## Refund window\n\nNorth customers can request an annual plan refund within 21 days of purchase.\n\nAttach the receipt to the request. The billing desk records the day it received the request even if a weekend delays the reply.\n","digest":"781f42e3f5c31de513893e86abcfb23a501548c5285b871a2256234c5d36584d"},"refund-south":{"id":"refund-south","desk":"South","from":"2025-01-01","until":null,"text":"## Refund window\n\nSouth customers can request an annual plan refund within 10 days of purchase.\n\nThe regional support desk owns the decision. Keep the request confirmation until the credit appears on the statement.\n","digest":"e3a1c38716864793f3ba34f3f40f88a2fd3e3895d24fbd9ad34fbed1ba9e2ff7"},"seat-change":{"id":"seat-change","desk":"*","from":"2025-01-01","until":null,"text":"## Seat changes\n\nRemoved seats stop renewing at the next billing cycle.\n\nRemoving access immediately signs the member out. Finance can preview the upcoming seat count before closing the invoice.\n","digest":"0b186c6f2864aa5c5d6a01df18d933f357bd093f6bd4149223ec0cdac15568f4"},"loft-winter":{"id":"loft-winter","text":"# Loft desk winter edition\n\n## Moonbeam return\n\nThe Moonbeam projector return time is 18:00 on the final loan day.\n\n## Memory cards\n\nLeave memory cards in a numbered sleeve at the desk.\n","digest":"2b4b854bcb5f52d9c58861c4a66c45d3a97d9fc782dd2214dc7dffc93ef8e236","desk":"Loft","from":"2025-01-01","until":"2025-03-01"},"loft-spring":{"id":"loft-spring","text":"# Loft desk spring edition\n\n## Moonbeam return\n\nBring the Moonbeam back to the Loft by 20:00 on the last day of the loan.\n\n## Memory cards\n\nLeave memory cards in a numbered sleeve at the desk.\n","digest":"ac7f7d3331676e28af567295de6e09bf80d457649a8667af75de4854b48617a1","desk":"Loft","from":"2025-03-01","until":null},"pier":{"id":"pier","text":"# Pier desk handbook\n\n## Moonbeam return\n\nThe Pier accepts Moonbeam returns until 16:00 on the last day.\n\n## Memory cards\n\nLeave memory cards in a numbered sleeve at the desk.\n","digest":"32db7510660ec7a31d7e81e2681541f1fffc94c6fb79551b4bc796be84ec8a96","desk":"Pier","from":"2025-01-01","until":null},"packing-list":{"id":"packing-list","text":"# Packing list and desk procedures\n\n## Cable pouch\n\nPack two HDMI leads and one blue USB adapter in the cable pouch.\n\n## Loan extension\n\nRequest one extra loan day in the booking log before the original return time.\n\n## Cap storage\n\nThe MB-2 lens cap goes in the green pocket of its case.\n\nThe LX-4 lens cap goes in the orange pocket of its case.\n\n## Slate label\n\nThe clapperboard marked 🎬 takes the paper label reading Take Two.\n","digest":"aa262aacdd7d8015eb9683e7de927dd9f9fbc0706032b291873d6fa79133d0f1","desk":"*","from":"2025-01-01","until":null}},"cases":[{"id":"last-show","slice":"current","question":"What is the Moonbeam projector return time on the final loan day?","topic":"moonbeam-return","desk":"Loft","on":"2025-03-21","action":"answer","doc":"loft-spring","quote":"Bring the Moonbeam back to the Loft by 20:00 on the last day of the loan."},{"id":"archive-night","slice":"historical","question":"What is the Moonbeam projector return time on the final loan day?","topic":"moonbeam-return","desk":"Loft","on":"2025-02-28","action":"answer","doc":"loft-winter","quote":"The Moonbeam projector return time is 18:00 on the final loan day."},{"id":"changeover","slice":"boundary","question":"When is the Moonbeam due back?","topic":"moonbeam-return","desk":"Loft","on":"2025-03-01","action":"answer","doc":"loft-spring","quote":"Bring the Moonbeam back to the Loft by 20:00 on the last day of the loan."},{"id":"pier-screen","slice":"sibling-desk","question":"What is the Moonbeam projector return time on the final loan day?","topic":"moonbeam-return","desk":"Pier","on":"2025-03-21","action":"answer","doc":"pier","quote":"The Pier accepts Moonbeam returns until 16:00 on the last day."},{"id":"which-desk","slice":"needs-detail","question":"What is the Moonbeam projector return time?","topic":"moonbeam-return","desk":null,"on":"2025-03-21","action":"clarify"},{"id":"before-print","slice":"no-valid-edition","question":"What was the Loft deadline for returning the Moonbeam on that date?","topic":"moonbeam-return","desk":"Loft","on":"2024-12-31","action":"abstain"},{"id":"cable-bag","slice":"shared-rule","question":"What goes in the cable pouch?","topic":"cable-pouch","desk":null,"on":"2025-03-21","action":"answer","doc":"packing-list","quote":"Pack two HDMI leads and one blue USB adapter in the cable pouch."},{"id":"one-more-day","slice":"shared-rule","question":"How do I request a loan extension?","topic":"loan-extension","desk":"Pier","on":"2025-03-21","action":"answer","doc":"packing-list","quote":"Request one extra loan day in the booking log before the original return time."},{"id":"orange-pocket","slice":"exact-identifier","question":"Which pocket holds the LX-4 lens cap?","topic":"cap-storage","desk":"Loft","on":"2025-03-21","action":"answer","doc":"packing-list","quote":"The LX-4 lens cap goes in the orange pocket of its case."},{"id":"pier-cards","slice":"identical-text","question":"Where do I leave memory cards?","topic":"memory-cards","desk":"Pier","on":"2025-03-21","action":"answer","doc":"pier","quote":"Leave memory cards in a numbered sleeve at the desk."},{"id":"rain-check","slice":"missing-rule","question":"Does insurance cover a Moonbeam projector returned in the rain?","topic":"rain-insurance","desk":"Loft","on":"2025-03-21","action":"abstain"},{"id":"slate-label","slice":"unicode-span","question":"Which paper label goes on the clapperboard?","topic":"slate-label","desk":null,"on":"2025-03-21","action":"answer","doc":"packing-list","quote":"The clapperboard marked 🎬 takes the paper label reading Take Two."}],"questions":[{"kind":"service","id":"billing-current","corpus":"billing","question":"What is the annual plan refund window after purchase?","topic":"refund-window","desk":"North","on":"2025-04-03","action":"answer","doc":"refund-spring","quote":"North customers can request an annual plan refund within 21 days of purchase."},{"kind":"service","id":"billing-seat","corpus":"billing","question":"When do removed seats stop renewing?","topic":"seat-changes","desk":null,"on":"2025-04-03","action":"answer","doc":"seat-change","quote":"Removed seats stop renewing at the next billing cycle."},{"kind":"service","id":"billing-no-crypto","corpus":"billing","question":"Can I pay in cryptocurrency?","topic":"crypto-payments","desk":"North","on":"2025-04-03","action":"abstain"}],"stop":["a","an","and","are","at","by","do","does","for","from","how","i","in","is","it","of","on","the","to","what","when","where","which","with"],"billing":[{"doc":"refund-winter","topic":"refund-window","start":18,"end":74,"quote":"The annual plan refund window is 14 days after purchase."},{"doc":"refund-winter","topic":"refund-window","start":76,"end":183,"quote":"Use the date on the first paid invoice as the purchase date. Pending authorizations do not start the clock."},{"doc":"refund-spring","topic":"refund-window","start":18,"end":95,"quote":"North customers can request an annual plan refund within 21 days of purchase."},{"doc":"refund-spring","topic":"refund-window","start":97,"end":224,"quote":"Attach the receipt to the request. The billing desk records the day it received the request even if a weekend delays the reply."},{"doc":"refund-south","topic":"refund-window","start":18,"end":95,"quote":"South customers can request an annual plan refund within 10 days of purchase."},{"doc":"refund-south","topic":"refund-window","start":97,"end":214,"quote":"The regional support desk owns the decision. Keep the request confirmation until the credit appears on the statement."},{"doc":"seat-change","topic":"seat-changes","start":17,"end":71,"quote":"Removed seats stop renewing at the next billing cycle."},{"doc":"seat-change","topic":"seat-changes","start":73,"end":194,"quote":"Removing access immediately signs the member out. Finance can preview the upcoming seat count before closing the invoice."}],"film":[{"doc":"loft-winter","topic":"moonbeam-return","start":48,"end":114,"quote":"The Moonbeam projector return time is 18:00 on the final loan day."},{"doc":"loft-winter","topic":"memory-cards","start":133,"end":185,"quote":"Leave memory cards in a numbered sleeve at the desk."},{"doc":"loft-spring","topic":"moonbeam-return","start":48,"end":121,"quote":"Bring the Moonbeam back to the Loft by 20:00 on the last day of the loan."},{"doc":"loft-spring","topic":"memory-cards","start":140,"end":192,"quote":"Leave memory cards in a numbered sleeve at the desk."},{"doc":"pier","topic":"moonbeam-return","start":42,"end":104,"quote":"The Pier accepts Moonbeam returns until 16:00 on the last day."},{"doc":"pier","topic":"memory-cards","start":123,"end":175,"quote":"Leave memory cards in a numbered sleeve at the desk."},{"doc":"packing-list","topic":"cable-pouch","start":52,"end":116,"quote":"Pack two HDMI leads and one blue USB adapter in the cable pouch."},{"doc":"packing-list","topic":"loan-extension","start":137,"end":215,"quote":"Request one extra loan day in the booking log before the original return time."},{"doc":"packing-list","topic":"cap-storage","start":233,"end":288,"quote":"The MB-2 lens cap goes in the green pocket of its case."},{"doc":"packing-list","topic":"cap-storage","start":290,"end":346,"quote":"The LX-4 lens cap goes in the orange pocket of its case."},{"doc":"packing-list","topic":"slate-label","start":364,"end":429,"quote":"The clapperboard marked 🎬 takes the paper label reading Take Two."}]};
+const $ = id => document.getElementById(id);
+const announce = action => document.dispatchEvent(new CustomEvent("citationlab",{detail:{action}}));
+const fields = ["question","date","desk","mode"];
+const stop = new Set(data.stop);
+const terms = text => (text.toLowerCase().match(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu)||[]).filter(t=>!stop.has(t));
+const active = (d,on) => d.from <= on && (!d.until || on < d.until);
+const allowed = (d,desk) => d.desk==="*" || d.desk===desk;
+const exact = p => [...data.docs[p.doc].text].slice(p.start,p.end).join("")===p.quote;
+const fmt = d => new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+const esc = t => String(t).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const windowText = d => (d.desk==="*"?"All desks":d.desk)+" · "+(d.until?fmt(d.from)+" to "+fmt(new Date(Date.parse(d.until)-86400000).toISOString().slice(0,10)):"From "+fmt(d.from));
+
+// The free lab computes BM25 statistics after filtering the candidate pool.
+function best(question, pool){
+  if(!pool.length) return null;
+  const query = new Set(terms(question));
+  const bags = pool.map(p=>terms(p.quote+" "+p.topic.replaceAll("-"," ")));
+  const mean = bags.reduce((sum,b)=>sum+b.length,0)/bags.length || 1;
+  let high=0, winner=null;
+  pool.forEach((p,i)=>{
+    const bag=bags[i];
+    let score=0;
+    for(const word of [...query].sort()){
+      const tf=bag.filter(t=>t===word).length;
+      if(!tf) continue;
+      const df=bags.filter(b=>b.includes(word)).length;
+      score+=Math.log1p((pool.length-df+.5)/(df+.5))*tf*2.2/(tf+1.2*(.25+.75*bag.length/mean));
+    }
+    if(score>high || (winner && high===score && (p.doc<winner.doc || (p.doc===winner.doc && p.start<winner.start)))){
+      high=score; winner=p;
+    }
+  });
+  return winner;
+}
+function predict(c,scoped,bank=data.billing){
+  let pool=bank.filter(p=>p.topic===c.topic);
+  if(scoped){
+    pool=pool.filter(p=>active(data.docs[p.doc],c.on));
+    if(!c.desk && pool.some(p=>data.docs[p.doc].desk!=="*")) return {action:"clarify"};
+    pool=pool.filter(p=>allowed(data.docs[p.doc],c.desk));
+  }
+  const p=best(c.question,pool);
+  return p?{action:"answer",p}:{action:"abstain"};
+}
+function grade(c,r){
+  if(r.action!==c.action) return false;
+  if(!r.p) return true;
+  const p=r.p,d=data.docs[p.doc];
+  return p.doc===c.doc && p.quote===c.quote && exact(p) && active(d,c.on) && allowed(d,c.desk);
+}
+function scopeIssue(d,c){
+  if(c.desk && !allowed(d,c.desk)) return "Wrong desk";
+  if(!active(d,c.on)) return c.on<d.from?"Not yet effective":"Expired";
+  if(!allowed(d,c.desk)) return c.desk?"Wrong desk":"Desk unknown";
+  return "";
+}
+function card(r,c,scoped){
+  const mode=scoped?"Date + desk":"Unfiltered";
+  const p=r.p;
+  if(!p){
+    const clarify=r.action==="clarify";
+    return `<section class="card neutral"><h3>${mode}</h3><strong>${clarify?"Ask for desk":"Abstain"}</strong><blockquote>${clarify?"Which support desk applies, North or South?":"I couldn’t find a policy that supports an answer."}</blockquote><div class="fine">No citation issued</div></section>`;
+  }
+  const d=data.docs[p.doc], issue=scopeIssue(d,c);
+  const headline=p.quote.match(/\d+ days/)?.[0] || "Next cycle";
+  return `<section class="card ${issue?"bad":"good"}"><h3>${mode} <span>${issue?"× "+issue:"✓ Applicable"}</span></h3>
+    <strong>${headline}</strong>
+    <blockquote>“${esc(p.quote)}”</blockquote>
+    <div class="fine"><b>${p.doc}</b> · ${windowText(d)}</div>
+    <div class="inspect"><span>${exact(p)?"✓ Quote matches":"× Quote differs"}</span><button data-source="${scoped?1:0}" aria-label="Inspect citation for ${mode}">Inspect citation ↗</button></div></section>`;
+}
+function current(){
+  return {...data.questions[Number($("question").value)],on:$("date").value,desk:$("desk").value||null};
+}
+function render(){
+  $("shareMsg").textContent="";
+  if(!$("date").validity.valid){
+    $("results").replaceChildren();
+    $("why").textContent="Select a date between January 2024 and December 2030.";
+    return;
+  }
+  const c=current(), plain=predict(c,false), scoped=predict(c,true), mode=$("mode").value;
+  $("results").innerHTML=(mode==="scoped"?"":card(plain,c,false))+(mode==="plain"?"":card(scoped,c,true));
+  const issue=plain.p && scopeIssue(data.docs[plain.p.doc],c);
+  $("why").textContent=scoped.action==="clarify"?"Both desks have active rules. Without a desk, selecting a refund window would be a guess.":
+    scoped.action==="abstain"?"No eligible passage covers this topic and date. The scoped lookup returns no answer.":
+    issue==="Expired"?"North’s 14-day rule ended on March 31. The quote is authentic, but the new policy gives the customer seven more days.":
+    issue==="Wrong desk"?"The 14-day quote belongs to North. South has its own 10-day policy.":
+    c.topic==="seat-changes"?"This rule applies to every desk. A missing desk does not block a shared policy.":
+    "The winter rule still applies on this date. Filtering must preserve valid historical answers.";
+}
+async function inspect(i){
+  const c=current(), {p}=predict(c,Boolean(i));
+  if(!p) return;
+  const d=data.docs[p.doc], chars=[...d.text];
+  $("source-title").textContent=p.doc+".md";
+  $("metadata").textContent=windowText(d)+" · offsets ["+p.start+", "+p.end+")";
+  const mark=document.createElement("mark");
+  mark.textContent=chars.slice(p.start,p.end).join("");
+  $("excerpt").replaceChildren(chars.slice(0,p.start).join(""),mark,chars.slice(p.end).join(""));
+  $("verdict").textContent=(exact(p)?"Exact span. ":"Span mismatch. ")+(scopeIssue(d,c)||"Correct desk and date")+".";
+  $("digest").textContent="SHA-256 at build time · "+d.digest;
+  $("source").showModal(); announce("inspect");
+  if(globalThis.crypto?.subtle){
+    try {
+      const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(d.text));
+      const hex=Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,"0")).join("");
+      if($("source-title").textContent===p.doc+".md") $("digest").textContent=(hex===d.digest?"SHA-256 verified · ":"SHA-256 mismatch · ")+hex;
+    } catch { /* A sandbox can disable Web Crypto. Keep the build digest label. */ }
+  }
+}
+$("results").onclick=e=>{if(e.target.dataset.source) inspect(Number(e.target.dataset.source));};
+const state=new URLSearchParams(location.search);
+for(const id of fields){
+  const el=$(id), value=state.get(id);
+  if(value!==null){
+    const initial=el.value;
+    el.value=value;
+    if(!el.validity.valid || el.selectedIndex===-1 || (id==="date" && el.value!==value)) el.value=initial;
+  }
+  el.onchange=()=>{render(); announce("change");};
+}
+$("cases").onclick=e=>{
+  const key=e.target.dataset.case;
+  if(!key) return;
+  $("question").value=key==="unknown"?"2":"0";
+  $("desk").value=key==="south"?"South":key==="missing"?"":"North";
+  $("date").value=key==="winter"?"2025-03-31":key==="spring"?"2025-04-01":"2025-04-03";
+  $("mode").value="both"; render(); announce("change");
+};
+async function copy(text,button){
+  const label=button.textContent;
+  try{
+    await navigator.clipboard.writeText(text);
+    button.textContent="Copied ✓";
+    setTimeout(()=>button.textContent=label,1800);
+  } catch {
+    const box=document.createElement("input");
+    box.value=text; box.readOnly=true; box.setAttribute("aria-label","Copy selected text");
+    button.after(box);box.select();box.onblur=()=>box.remove();
+  }
+}
+if($("share")) $("share").onclick=()=>{
+  if(!$("date").reportValidity()) return;
+  const url=new URL(location.protocol.startsWith("http")?location.origin+location.pathname:"https://sumit6597.github.io/rag-citation-evaluation/");
+  for(const id of fields) url.searchParams.set(id,$(id).value);
+  url.hash="demo";
+  if(!location.protocol.startsWith("http")) $("shareMsg").textContent="Preview link uses the proposed site address. It works after publication.";
+  copy(url.href,$("share")); announce("share");
+};
+if($("copy")) $("copy").onclick=()=>copy($("command").textContent,$("copy"));
+let stage=0;
+function regression(){
+  const c=data.questions[0], r=predict(c,stage===3);
+  const lines=["North  /  2025-04-03","Expected   refund-spring · 21 days"];
+  if(stage===2) lines.push("Filter     active on date + matching desk","Ready to replay the same case.");
+  if(stage===1 || stage===3) lines.push("Received   "+r.p.doc+" · "+r.p.quote.match(/\d+ days/)[0],grade(c,r)?"PASS  Edition and quote match.":"FAIL  Expired edition. Quote is real.");
+  $("trial").textContent=lines.join("\n");
+  $("trial").className=stage===1?"fail":stage===3?"pass":"";
+  $("step").textContent=["Show failed regression test","Apply the fix","Replay the test","Reset test"][stage];
+}
+$("step").onclick=()=>{stage=(stage+1)%4;regression();announce(["change","run","fix","replay"][stage]);};
+function evaluate(){
+  let rows="", scores=[0,0];
+  for(const c of data.cases){
+    const runs=[false,true].map(scope=>predict(c,scope,data.film));
+    const cells=runs.map((r,i)=>{
+      const pass=grade(c,r);
+      scores[i]+=Number(pass);
+      return `<td>${pass?"✓ Pass":"× Fail"}<small>${r.p?.doc||r.action}</small></td>`;
+    });
+    rows+=`<tr><th scope="row">${esc(c.id)}</th>${cells.join("")}</tr>`;
+  }
+  for(const [i,type] of ["plain","scoped"].entries()){
+    $(type+"Score").textContent=scores[i]+"/12"; $(type+"Bar").value=scores[i];
+  }
+  $("evaluated").textContent="12 cases run locally. "+(scores[1]-scores[0])+" additional passes with scope.";
+  $("rows").innerHTML='<table><thead><tr><th>Case</th><th>Plain</th><th>Scoped</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  $("eval").textContent="Run again";announce("run");
+}
+$("eval").onclick=evaluate;
+$("theme").onclick=()=>{
+  const dark=getComputedStyle(document.documentElement).getPropertyValue("--dark").trim()==="1";
+  document.documentElement.dataset.theme=dark?"light":"dark";
+  $("theme").textContent=dark?"☾":"☼";
+};
+document.addEventListener("click",e=>{const action=e.target.closest("[data-track]")?.dataset.track;if(action) announce(action);});
+render();regression();
+function filmScene(){
+  const c={...data.cases.find(c=>c.id==="last-show"),on:$("season").value};
+  $("filmResults").innerHTML=[false,true].map(scoped=>{
+    const {p}=predict(c,scoped,data.film);
+    const d=data.docs[p.doc];
+    return '<div class="'+(active(d,c.on)?"good":"bad")+'"><b>'+(scoped?"Scoped":"Plain")+" · "+p.doc+"</b><blockquote>“"+esc(p.quote)+"”</blockquote></div>";
+  }).join("");
+}
+$("season").onchange=()=>{filmScene();announce("change");};
+filmScene();
+
+})();</script></body></html>

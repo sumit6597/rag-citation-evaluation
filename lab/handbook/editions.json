@@ -1,0 +1,6 @@
+[
+  {"id": "loft-winter", "desk": "Loft", "from": "2025-01-01", "until": "2025-03-01"},
+  {"id": "loft-spring", "desk": "Loft", "from": "2025-03-01", "until": null},
+  {"id": "pier", "desk": "Pier", "from": "2025-01-01", "until": null},
+  {"id": "packing-list", "desk": "*", "from": "2025-01-01", "until": null}
+]

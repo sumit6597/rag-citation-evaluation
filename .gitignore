@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.rag-local/
+*.zip
+*.key
+*.pem
+predictions*.jsonl
+my-answers.jsonl

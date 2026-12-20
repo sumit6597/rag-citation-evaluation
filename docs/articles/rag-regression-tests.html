@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Regression Testing in Python | Reproduce a Wrong Answer</title>
+<meta name="description" content="Turn a support complaint into a repeatable RAG regression test with Python unittest. Catch a stale edition, check missing context and replay the fix offline.">
+<link rel="canonical" href="https://sumit6597.github.io/rag-citation-evaluation/articles/rag-regression-tests.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Citation Lab">
+<meta property="og:title" content="Turning Incorrect AI Answers into Automated Regression Tests"><meta property="og:description" content="Turn a support complaint into a repeatable RAG regression test with Python unittest. Catch a stale edition, check missing context and replay the fix offline.">
+<meta property="og:url" content="https://sumit6597.github.io/rag-citation-evaluation/articles/rag-regression-tests.html"><meta property="og:image" content="https://sumit6597.github.io/rag-citation-evaluation/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Turning Incorrect AI Answers into Automated Regression Tests", "description": "Turn a support complaint into a repeatable RAG regression test with Python unittest. Catch a stale edition, check missing context and replay the fix offline.", "inLanguage": "en", "author": {"@type": "Organization", "name": "Atlancey", "url": "https://atlancey.gumroad.com/"}, "mainEntityOfPage": "https://sumit6597.github.io/rag-citation-evaluation/articles/rag-regression-tests.html", "url": "https://sumit6597.github.io/rag-citation-evaluation/articles/rag-regression-tests.html", "image": "https://sumit6597.github.io/rag-citation-evaluation/social.png", "articleSection": "Regression testing"}</script>
+<style>*{box-sizing:border-box}
+:root{--ink:#12213a;--muted:#52617a;--blue:#264fee;--bg:#fafbf9;--line:#d6dee6;--card:white;--tint:#eaf0ff;--pass:#bdffda;--fail:#ffe8d9;--tile:#12213a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--ink:#eff5ff;--muted:#b2bfd0;--blue:#97b5ff;--bg:#0d1625;--line:#344258;--card:#162239;--tint:#203456;--tile:#162742}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.67 'Helvetica Neue',Arial,sans-serif}main,.wrap{margin:auto;width:min(744px,91vw)}header{border-bottom:1px solid var(--line)}nav.wrap,footer.wrap,.brand{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav.wrap{padding:20px 0;font-size:15px}a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible,pre:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.brand{font-weight:bold;letter-spacing:-.04em;font-size:21px;text-decoration:none;color:var(--ink);gap:8px}.brand span{padding:1px 8px;background:#264fee;color:white;border-radius:7px;font:700 18px/1.6 monospace}.label,figcaption,b small,pre,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.label,b small{font-size:12px;font-weight:bold;letter-spacing:.09em;text-transform:uppercase}.label{margin:66px 0 18px;color:var(--blue)}h1,h2,h3{line-height:1.12;letter-spacing:-.045em;text-wrap:balance}h1{font-size:clamp(36px,6vw,59px);margin:0 0 18px}h2{font-size:clamp(27px,4vw,35px);margin:52px 0 14px}h3{margin-top:32px;font-size:23px}.lead{font-size:clamp(20px,2.6vw,24px);line-height:1.46;letter-spacing:-.017em}.credit,figcaption,footer.wrap{font-size:14px;color:var(--muted)}.credit{padding-bottom:22px;border-bottom:1px solid var(--line)}figure{margin:29px 0}figcaption{line-height:1.55;margin-top:11px;font-size:13px}.diagram{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:7px}.diagram b{background:var(--tint);padding:19px;border-radius:10px;font-size:clamp(18px,2.8vw,24px);line-height:1.18;letter-spacing:-.03em;overflow-wrap:anywhere}.diagram b small,.diagram b span{display:block;font-size:11px;line-height:1.5;margin-bottom:13px}.diagram b span{font:400 15px/1.35 'Helvetica Neue',Arial,sans-serif;letter-spacing:0;margin:8px 0 0}.diagram .pass{background:var(--pass);color:#102d26}.diagram .fail{background:var(--fail);color:#441f19}
+p code,li code{font-size:.87em;background:var(--tint);padding:.1em .24em;border-radius:4px;overflow-wrap:anywhere}pre{font-size:14px;line-height:1.65;overflow:auto;border-radius:12px;padding:20px;background:var(--tile);color:#eff5ff;tab-size:4}pre:before{content:attr(data-file);display:block;color:#bdffda;font-size:12px;letter-spacing:.06em;margin-bottom:13px;text-transform:uppercase}pre code{font:inherit}ol,ul{padding-left:1.4em}li{margin-bottom:.55em}aside{border-left:3px solid var(--blue);padding:5px 22px;margin:28px 0;background:var(--tint)}.next{padding:26px 0;margin-top:52px;border-block:1px solid var(--line);font-size:16px}.next a{display:block;margin:9px 0}.next .label{margin-top:0}footer.wrap{padding:24px 0 52px}@media(max-width:600px){body{font-size:17px}.label{margin-top:38px}.diagram{grid-template-columns:1fr}.diagram b{padding:15px 18px}.diagram b small{margin-bottom:5px}pre{font-size:13px;padding:16px}h2{margin-top:37px}nav.wrap{gap:8px}.brand{font-size:18px}}</style></head>
+<body><header><nav class="wrap" aria-label="Site"><a class="brand" href="../index.html"><span aria-hidden="true">[ ]</span>Citation Lab</a><a href="../index.html#demo">Try the Free Demo →</a></nav></header>
+<main><article>
+<p class="label">Guide 05 &nbsp; / &nbsp; Regression testing</p>
+<h1>Turning Incorrect AI Answers into Automated Regression Tests</h1>
+<p class="lead">A useful regression test should fail on yesterday’s mistake, pass after the fix and still catch an overcorrection. Build one with two dates and a missing desk.</p>
+<p class="credit">By <a href="https://atlancey.gumroad.com/">Atlancey</a> &nbsp; · &nbsp; RAG engineering guides</p>
+<p>Imagine a support ticket that reads, “The projector page says 20:00, but your assistant said 18:00.” A thumbs-down tells you where to investigate. It doesn’t establish the correct time. Check the desk, the loan date and the source edition first.</p>
+<figure><div class="diagram"><b class="fail"><small>01 / Reproduce</small>18:00<span>Plain retrieval cites winter.</span></b><b class=""><small>02 / Label</small>Loft · Mar 1<span>A reviewer confirms the spring edition.</span></b><b class="pass"><small>03 / Replay</small>20:00<span>The unchanged test now passes.</span></b></div><figcaption>The regression is a new boundary case built from the film handbook. It runs the retriever again on every test.</figcaption></figure>
+<h2>Write the incident down without copying the ticket</h2>
+<p>Keep a short case ID, approved question, desk, topic, policy date and expected action. For an extractive answer, record the approved edition and full passage. Keep the original incident’s corpus revision and retrieval settings for investigation. Strip account details and unrelated conversation before committing any example to a test repository.</p>
+<p>Give the case a neighbor. If March 1 requires the spring edition, February 28 should still require the winter edition. A patch that always chooses spring will fail the second case.</p>
+<h2>Build a two-day regression in Python</h2>
+<p>Open a clean extract of the <a href="https://atlancey.gumroad.com/l/oyhuvf">free Film-Desk Lab</a>. Save the script below as <code>test_cutover.py</code> next to the <code>lab</code> directory. It imports the lab’s local retriever, keeping its handbook and ranking logic intact. No edits to the supplied case file are needed.</p><pre tabindex="0" aria-label="test_cutover.py" data-file="test_cutover.py"><code class="language-python">from datetime import date
+import os
+import unittest
+from lab import desk
+
+mode = os.getenv("RETRIEVAL", "scoped")
+if mode not in {"plain", "scoped"}:
+    raise ValueError("choose plain or scoped")
+editions, passages = desk.load_handbook()
+question = "What is the Moonbeam projector return time on the final loan day?"
+
+def ask(day, branch):
+    return desk.predict(question, "moonbeam-return", branch,
+                        date.fromisoformat(day), mode, editions, passages)
+
+class Cutover(unittest.TestCase):
+    def test_boundary(self):
+        pairs = [
+            ("2025-02-28", "loft-winter",
+             "The Moonbeam projector return time is 18:00 on the final loan day."),
+            ("2025-03-01", "loft-spring",
+             "Bring the Moonbeam back to the Loft by 20:00 on the last day of the loan."),
+        ]
+        for day, doc, quote in pairs:
+            with self.subTest(day=day):
+                result = ask(day, "Loft")
+                self.assertEqual(result["action"], "answer")
+                cite = result["citation"]
+                self.assertEqual(cite["doc"], doc)
+                self.assertEqual(result["answer"], quote)
+                self.assertEqual(cite["quote"], quote)
+                text = editions[doc].text
+                self.assertEqual(text[cite["start"]:cite["end"]], quote)
+
+    def test_missing_desk(self):
+        result = ask("2025-03-01", None)
+        self.assertEqual(result["action"], "clarify")
+        self.assertIsNone(result["answer"])
+        self.assertIsNone(result["citation"])</code></pre><p>In a POSIX shell, run these commands separately. The first deliberately uses the failing configuration. The second changes the retrieval mode for one process. The labels stay fixed.</p><pre tabindex="0" aria-label="Reproduce and replay · shell" data-file="Reproduce and replay · shell"><code class="language-shell">RETRIEVAL=plain python3 -m unittest -v test_cutover
+RETRIEVAL=scoped python3 -m unittest -v test_cutover
+python3 lab/desk.py eval</code></pre><p>Expect the plain run to fail on the March 1 subtest and the missing desk. In scoped mode both test methods should pass. The final command runs the original twelve cases, so you also see whether a change harmed unrelated questions. The <a href="https://docs.python.org/3/library/unittest.html#distinguishing-test-iterations-using-subtests">standard library’s subTest</a> identifies which date failed.</p>
+<h2>Make a red test useful</h2>
+<ul><li><strong>The bad configuration passes.</strong> Inspect the logged revision and reproduce the original import. A new snapshot might have removed the problematic file. Avoid changing the expected quote just to force a failure.</li><li><strong>Both configurations fail.</strong> Check the document loader before tuning retrieval. If the spring edition is missing, no search setting can return it.</li><li><strong>The edition passes but the answer fails.</strong> Inspect the selected passage, offsets and any generation step. The exact-string assertion here applies to extractive answers. A paraphrasing model needs separate factual checks.</li></ul>
+<p>Run the scoped command in CI and keep the deliberately failing one as a diagnostic. Store a reviewed case alongside the change that addresses it. When the source evolves, keep historical dates in the suite and add a case for the next transition.</p>
+<h2>When to add a feedback endpoint</h2>
+<p>Two scripts are enough when one engineer owns the handbook. If multiple agents report issues through a running API, a shared request ID makes the handoff easier. The <a href="https://atlancey.gumroad.com/l/whcocj">$49 Production RAG Starter Kit</a> records feedback, accepts a sanitized question and a reviewed label, and checks that the active service fails before promoting a case. After a corrected import, the same case can query the service again.</p>
+<p>For a quick variation, try the <a href="../index.html#demo">interactive billing demo</a>. Switch the desk while keeping the day fixed. That single change can turn a reported failure into a second, independent regression case.</p>
+</article><nav aria-label="Related guides" class="next"><p class="label">More engineering guides</p><a href="rag-correct-quote-wrong-answer.html">Diagnose a correct quote with the wrong answer →</a><a href="fastapi-pgvector-rag-api.html">Build a FastAPI and pgvector endpoint →</a><a href="evaluate-rag-citations-python.html">Verify a citation in Python →</a><a href="prevent-outdated-rag-answers.html">Filter by policy effective date →</a></nav></main>
+<footer class="wrap"><span>Citation Lab by Atlancey</span><a href="../index.html">Explore the starter kit →</a></footer></body></html>

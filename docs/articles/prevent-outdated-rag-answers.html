@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prevent Outdated RAG Answers with Effective Date Filtering</title>
+<meta name="description" content="Model policy dates, catch gaps and overlapping editions in Python, and keep old documents available for historical questions without returning stale rules.">
+<link rel="canonical" href="https://sumit6597.github.io/rag-citation-evaluation/articles/prevent-outdated-rag-answers.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Citation Lab">
+<meta property="og:title" content="How to Prevent Outdated Documents from Breaking Your RAG System"><meta property="og:description" content="Model policy dates, catch gaps and overlapping editions in Python, and keep old documents available for historical questions without returning stale rules.">
+<meta property="og:url" content="https://sumit6597.github.io/rag-citation-evaluation/articles/prevent-outdated-rag-answers.html"><meta property="og:image" content="https://sumit6597.github.io/rag-citation-evaluation/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to Prevent Outdated Documents from Breaking Your RAG System", "description": "Model policy dates, catch gaps and overlapping editions in Python, and keep old documents available for historical questions without returning stale rules.", "inLanguage": "en", "author": {"@type": "Organization", "name": "Atlancey", "url": "https://atlancey.gumroad.com/"}, "mainEntityOfPage": "https://sumit6597.github.io/rag-citation-evaluation/articles/prevent-outdated-rag-answers.html", "url": "https://sumit6597.github.io/rag-citation-evaluation/articles/prevent-outdated-rag-answers.html", "image": "https://sumit6597.github.io/rag-citation-evaluation/social.png", "articleSection": "Effective dates"}</script>
+<style>*{box-sizing:border-box}
+:root{--ink:#12213a;--muted:#52617a;--blue:#264fee;--bg:#fafbf9;--line:#d6dee6;--card:white;--tint:#eaf0ff;--pass:#bdffda;--fail:#ffe8d9;--tile:#12213a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--ink:#eff5ff;--muted:#b2bfd0;--blue:#97b5ff;--bg:#0d1625;--line:#344258;--card:#162239;--tint:#203456;--tile:#162742}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.67 'Helvetica Neue',Arial,sans-serif}main,.wrap{margin:auto;width:min(744px,91vw)}header{border-bottom:1px solid var(--line)}nav.wrap,footer.wrap,.brand{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav.wrap{padding:20px 0;font-size:15px}a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible,pre:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.brand{font-weight:bold;letter-spacing:-.04em;font-size:21px;text-decoration:none;color:var(--ink);gap:8px}.brand span{padding:1px 8px;background:#264fee;color:white;border-radius:7px;font:700 18px/1.6 monospace}.label,figcaption,b small,pre,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.label,b small{font-size:12px;font-weight:bold;letter-spacing:.09em;text-transform:uppercase}.label{margin:66px 0 18px;color:var(--blue)}h1,h2,h3{line-height:1.12;letter-spacing:-.045em;text-wrap:balance}h1{font-size:clamp(36px,6vw,59px);margin:0 0 18px}h2{font-size:clamp(27px,4vw,35px);margin:52px 0 14px}h3{margin-top:32px;font-size:23px}.lead{font-size:clamp(20px,2.6vw,24px);line-height:1.46;letter-spacing:-.017em}.credit,figcaption,footer.wrap{font-size:14px;color:var(--muted)}.credit{padding-bottom:22px;border-bottom:1px solid var(--line)}figure{margin:29px 0}figcaption{line-height:1.55;margin-top:11px;font-size:13px}.diagram{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:7px}.diagram b{background:var(--tint);padding:19px;border-radius:10px;font-size:clamp(18px,2.8vw,24px);line-height:1.18;letter-spacing:-.03em;overflow-wrap:anywhere}.diagram b small,.diagram b span{display:block;font-size:11px;line-height:1.5;margin-bottom:13px}.diagram b span{font:400 15px/1.35 'Helvetica Neue',Arial,sans-serif;letter-spacing:0;margin:8px 0 0}.diagram .pass{background:var(--pass);color:#102d26}.diagram .fail{background:var(--fail);color:#441f19}
+p code,li code{font-size:.87em;background:var(--tint);padding:.1em .24em;border-radius:4px;overflow-wrap:anywhere}pre{font-size:14px;line-height:1.65;overflow:auto;border-radius:12px;padding:20px;background:var(--tile);color:#eff5ff;tab-size:4}pre:before{content:attr(data-file);display:block;color:#bdffda;font-size:12px;letter-spacing:.06em;margin-bottom:13px;text-transform:uppercase}pre code{font:inherit}ol,ul{padding-left:1.4em}li{margin-bottom:.55em}aside{border-left:3px solid var(--blue);padding:5px 22px;margin:28px 0;background:var(--tint)}.next{padding:26px 0;margin-top:52px;border-block:1px solid var(--line);font-size:16px}.next a{display:block;margin:9px 0}.next .label{margin-top:0}footer.wrap{padding:24px 0 52px}@media(max-width:600px){body{font-size:17px}.label{margin-top:38px}.diagram{grid-template-columns:1fr}.diagram b{padding:15px 18px}.diagram b small{margin-bottom:5px}pre{font-size:13px;padding:16px}h2{margin-top:37px}nav.wrap{gap:8px}.brand{font-size:18px}}</style></head>
+<body><header><nav class="wrap" aria-label="Site"><a class="brand" href="../index.html"><span aria-hidden="true">[ ]</span>Citation Lab</a><a href="../index.html#demo">Try the Free Demo →</a></nav></header>
+<main><article>
+<p class="label">Guide 04 &nbsp; / &nbsp; Effective dates</p>
+<h1>How to Prevent Outdated Documents from Breaking Your RAG System</h1>
+<p class="lead">A new document can describe an old rule. Keep the business date separate from the upload date, then check the entire policy calendar before indexing.</p>
+<p class="credit">By <a href="https://atlancey.gumroad.com/">Atlancey</a> &nbsp; · &nbsp; RAG engineering guides</p>
+<p>Consider one fictional billing question from the <a href="../index.html#demo">interactive billing demo</a>. “What is the annual plan refund window after purchase?” On March 31, the North answer is 14 days. On April 1, it is 21. If a customer in South asks on either day, the answer is 10 days.</p>
+<figure><div class="diagram"><b class="fail"><small>North · Mar 31</small>14 days<span>Winter ends before April 1.</span></b><b class="pass"><small>North · Apr 1</small>21 days<span>Spring takes effect on April 1.</span></b><b class=""><small>South · Apr 1</small>10 days<span>No change at the North boundary.</span></b></div><figcaption>Assume a policy date on or after January 1, 2025. The policies describe the sample billing corpus only.</figcaption></figure>
+<h2>Separate three clocks</h2>
+<ol><li><strong>Policy day.</strong> Which business date determines entitlement? For an annual subscription it could be the purchase day, even if a support ticket arrives later. Confirm the rule with the policy owner.</li><li><strong>Effective interval.</strong> When did the source become applicable? Store a start date and an optional exclusive end. Keep the prior edition available for historical questions.</li><li><strong>Snapshot time.</strong> Which version of the knowledge base did the service actually have when it answered? Preserve that revision if you need to reproduce an incident after a correction.</li></ol>
+<p>Decide the business timezone before converting a timestamp to a date. A date-only manifest cannot express a noon cutover. In that case use timestamp ranges and include the relevant offset. PostgreSQL documents both <a href="https://www.postgresql.org/docs/17/rangetypes.html">date and timestamp range types</a>.</p>
+<h2>Check the calendar before publishing the folder</h2>
+<p>Below, each desk must have continuous coverage for one topic from January 1 onward. The simplified rows encode just the refund window. Run <code>python3 calendar_check.py</code> on Python 3.10 or newer. In a larger collection, group by all independent rule dimensions, such as topic, desk and plan.</p><pre tabindex="0" aria-label="calendar_check.py" data-file="calendar_check.py"><code class="language-python">from datetime import date
+
+# desk, effective start, exclusive end, refund days
+rows = [
+    ("North", "2025-01-01", "2025-04-01", 14),
+    ("North", "2025-04-01", None, 21),
+    ("South", "2025-01-01", None, 10),
+]
+
+def calendar(records):
+    result = {"North": [], "South": []}
+    for desk, start, stop, days in records:
+        a = date.fromisoformat(start)
+        b = date.fromisoformat(stop) if stop is not None else None
+        if b is not None and b &lt;= a:
+            raise ValueError("empty or reversed interval")
+        result[desk].append((a, b, days))
+    for desk, rules in result.items():
+        rules.sort(key=lambda r: r[0])
+        cursor = date(2025, 1, 1)
+        for start, end, _ in rules:
+            if cursor is None or start &lt; cursor:
+                raise ValueError(f"overlap or early start in {desk}")
+            if start &gt; cursor:
+                raise ValueError(f"gap in {desk}")
+            cursor = end
+        if cursor is not None:
+            raise ValueError(f"missing open end in {desk}")
+    return result
+
+def lookup(table, desk, day):
+    if desk is None:
+        return "clarify"
+    on = date.fromisoformat(day)
+    for a, b, days in table.get(desk, []):
+        if a &lt;= on and (b is None or on &lt; b):
+            return days
+    return "abstain"
+
+table = calendar(rows)
+for desk in ["North", "South", None]:
+    print(desk, lookup(table, desk, "2025-03-31"),
+          lookup(table, desk, "2025-04-01"))
+assert lookup(table, "North", "2024-12-31") == "abstain"
+for end in ("2025-03-31", "2025-04-02"):
+    try:
+        calendar([("North", "2025-01-01", end, 14)] + rows[1:])
+    except ValueError as exc:
+        print(exc)
+    else:
+        raise AssertionError("bad calendar accepted")</code></pre><p>The first three lines should show <code>North 14 21</code>, <code>South 10 10</code> and <code>None clarify clarify</code>. Ending winter on March 31 leaves that day uncovered. Ending it on April 2 makes April 1 ambiguous. The last two lines should flag the gap and overlap.</p>
+<aside><p>This example enforces continuous coverage because the desk promises a rule every day. If an offer is seasonal, model intentional gaps and test the expected abstention. Two active policies may also be legitimate if you left a dimension such as account type out of the grouping key.</p></aside>
+<h2>Apply the rule throughout the pipeline</h2>
+<p>Copy the validated edition metadata to every passage during ingestion. Restrict retrieval by scope before choosing the final top results. A global top five might contain five accurate quotations from retired editions. Filtering those five afterward leaves an empty set even when an eligible sentence exists.</p>
+<p>Recheck eligibility when serving cached results. For a cache keyed only by question text, a March answer can leak into April. Include the active snapshot ID, caller’s authorized scope, policy day, desk, topic and retrieval configuration along with the normalized question. A retry against a new snapshot should carry its own revision in the trace.</p>
+<h2>Test the less obvious failure</h2>
+<p>Leave the calendar intact and move one spring passage under a winter document ID. Your interval check still passes. A labeled question on the cutover day catches the content error. Pair a calendar validator with <a href="rag-regression-tests.html">answer-level regression tests</a>.</p>
+<p>Compare winter and spring in the <a href="https://atlancey.gumroad.com/l/oyhuvf">free Film-Desk Lab</a>. The <a href="https://atlancey.gumroad.com/l/whcocj">$49 Production RAG Starter Kit</a> accepts a dated edition manifest for your own policy files. Supply it explicitly. A plain folder with no manifest is shared across desks and dates, so a filename such as <code>archived-refunds.md</code> alone will not retire a rule. The continuity validator above is an extra application check.</p>
+</article><nav aria-label="Related guides" class="next"><p class="label">More engineering guides</p><a href="rag-correct-quote-wrong-answer.html">Diagnose a correct quote with the wrong answer →</a><a href="fastapi-pgvector-rag-api.html">Build a FastAPI and pgvector endpoint →</a><a href="evaluate-rag-citations-python.html">Verify a citation in Python →</a><a href="rag-regression-tests.html">Turn a bad answer into a regression test →</a></nav></main>
+<footer class="wrap"><span>Citation Lab by Atlancey</span><a href="../index.html">Explore the starter kit →</a></footer></body></html>

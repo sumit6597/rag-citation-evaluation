@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastAPI RAG API with PostgreSQL and pgvector | Local Example</title>
+<meta name="description" content="Build a local FastAPI retrieval endpoint with pgvector, date ranges, desk filters and a measurable abstention case. Includes SQL, Python and curl examples.">
+<link rel="canonical" href="https://sumit6597.github.io/rag-citation-evaluation/articles/fastapi-pgvector-rag-api.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Citation Lab">
+<meta property="og:title" content="How to Build a RAG API with FastAPI and pgvector"><meta property="og:description" content="Build a local FastAPI retrieval endpoint with pgvector, date ranges, desk filters and a measurable abstention case. Includes SQL, Python and curl examples.">
+<meta property="og:url" content="https://sumit6597.github.io/rag-citation-evaluation/articles/fastapi-pgvector-rag-api.html"><meta property="og:image" content="https://sumit6597.github.io/rag-citation-evaluation/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to Build a RAG API with FastAPI and pgvector", "description": "Build a local FastAPI retrieval endpoint with pgvector, date ranges, desk filters and a measurable abstention case. Includes SQL, Python and curl examples.", "inLanguage": "en", "author": {"@type": "Organization", "name": "Atlancey", "url": "https://atlancey.gumroad.com/"}, "mainEntityOfPage": "https://sumit6597.github.io/rag-citation-evaluation/articles/fastapi-pgvector-rag-api.html", "url": "https://sumit6597.github.io/rag-citation-evaluation/articles/fastapi-pgvector-rag-api.html", "image": "https://sumit6597.github.io/rag-citation-evaluation/social.png", "articleSection": "API design"}</script>
+<style>*{box-sizing:border-box}
+:root{--ink:#12213a;--muted:#52617a;--blue:#264fee;--bg:#fafbf9;--line:#d6dee6;--card:white;--tint:#eaf0ff;--pass:#bdffda;--fail:#ffe8d9;--tile:#12213a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--ink:#eff5ff;--muted:#b2bfd0;--blue:#97b5ff;--bg:#0d1625;--line:#344258;--card:#162239;--tint:#203456;--tile:#162742}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.67 'Helvetica Neue',Arial,sans-serif}main,.wrap{margin:auto;width:min(744px,91vw)}header{border-bottom:1px solid var(--line)}nav.wrap,footer.wrap,.brand{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav.wrap{padding:20px 0;font-size:15px}a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible,pre:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.brand{font-weight:bold;letter-spacing:-.04em;font-size:21px;text-decoration:none;color:var(--ink);gap:8px}.brand span{padding:1px 8px;background:#264fee;color:white;border-radius:7px;font:700 18px/1.6 monospace}.label,figcaption,b small,pre,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.label,b small{font-size:12px;font-weight:bold;letter-spacing:.09em;text-transform:uppercase}.label{margin:66px 0 18px;color:var(--blue)}h1,h2,h3{line-height:1.12;letter-spacing:-.045em;text-wrap:balance}h1{font-size:clamp(36px,6vw,59px);margin:0 0 18px}h2{font-size:clamp(27px,4vw,35px);margin:52px 0 14px}h3{margin-top:32px;font-size:23px}.lead{font-size:clamp(20px,2.6vw,24px);line-height:1.46;letter-spacing:-.017em}.credit,figcaption,footer.wrap{font-size:14px;color:var(--muted)}.credit{padding-bottom:22px;border-bottom:1px solid var(--line)}figure{margin:29px 0}figcaption{line-height:1.55;margin-top:11px;font-size:13px}.diagram{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:7px}.diagram b{background:var(--tint);padding:19px;border-radius:10px;font-size:clamp(18px,2.8vw,24px);line-height:1.18;letter-spacing:-.03em;overflow-wrap:anywhere}.diagram b small,.diagram b span{display:block;font-size:11px;line-height:1.5;margin-bottom:13px}.diagram b span{font:400 15px/1.35 'Helvetica Neue',Arial,sans-serif;letter-spacing:0;margin:8px 0 0}.diagram .pass{background:var(--pass);color:#102d26}.diagram .fail{background:var(--fail);color:#441f19}
+p code,li code{font-size:.87em;background:var(--tint);padding:.1em .24em;border-radius:4px;overflow-wrap:anywhere}pre{font-size:14px;line-height:1.65;overflow:auto;border-radius:12px;padding:20px;background:var(--tile);color:#eff5ff;tab-size:4}pre:before{content:attr(data-file);display:block;color:#bdffda;font-size:12px;letter-spacing:.06em;margin-bottom:13px;text-transform:uppercase}pre code{font:inherit}ol,ul{padding-left:1.4em}li{margin-bottom:.55em}aside{border-left:3px solid var(--blue);padding:5px 22px;margin:28px 0;background:var(--tint)}.next{padding:26px 0;margin-top:52px;border-block:1px solid var(--line);font-size:16px}.next a{display:block;margin:9px 0}.next .label{margin-top:0}footer.wrap{padding:24px 0 52px}@media(max-width:600px){body{font-size:17px}.label{margin-top:38px}.diagram{grid-template-columns:1fr}.diagram b{padding:15px 18px}.diagram b small{margin-bottom:5px}pre{font-size:13px;padding:16px}h2{margin-top:37px}nav.wrap{gap:8px}.brand{font-size:18px}}</style></head>
+<body><header><nav class="wrap" aria-label="Site"><a class="brand" href="../index.html"><span aria-hidden="true">[ ]</span>Citation Lab</a><a href="../index.html#demo">Try the Free Demo →</a></nav></header>
+<main><article>
+<p class="label">Guide 02 &nbsp; / &nbsp; API design</p>
+<h1>How to Build a RAG API with FastAPI and pgvector</h1>
+<p class="lead">Two policy editions can have the same vector and different answers. Give PostgreSQL the date and desk before asking it to find the closest passage.</p>
+<p class="credit">By <a href="https://atlancey.gumroad.com/">Atlancey</a> &nbsp; · &nbsp; RAG engineering guides</p>
+<p>We’ll build the retrieval endpoint for a small help desk. A caller sends a question, a desk and a policy day. The API returns one verbatim passage with an edition ID or an explicit abstention. This is the evidence stage of retrieval-augmented generation (RAG). A writer or model can consume it later.</p>
+<figure><div class="diagram"><b class=""><small>01 / FastAPI</small>Validate<span>Which desk and which day?</span></b><b class=""><small>02 / PostgreSQL</small>Restrict<span>Keep applicable rows.</span></b><b class="pass"><small>03 / pgvector</small>Rank<span>Return the closest supported passage.</span></b></div><figcaption>A request stays on the local machine. The database computes exact cosine distance over a tiny table.</figcaption></figure>
+<h2>Start a disposable database</h2>
+<p>Use a new folder, a POSIX shell, Python 3.11, Docker and curl. Leave ports 55432 and 8000 free. The commands download packages and a database image. The password lasts for this exercise. Keep the shell open through cleanup.</p><pre tabindex="0" aria-label="Setup · shell" data-file="Setup · shell"><code class="language-shell">python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install 'fastapi==0.115.6' 'pydantic==2.11.7' \
+    'psycopg2-binary&gt;=2.9,&lt;3' 'uvicorn&gt;=0.30,&lt;1'
+export POSTGRES_PASSWORD="$(python -c 'import secrets; print(secrets.token_hex(24))')"
+db=$(docker run --rm -d -e POSTGRES_PASSWORD \
+    -p 127.0.0.1:55432:5432 pgvector/pgvector:0.8.1-pg17)
+docker exec "$db" pg_isready -h 127.0.0.1 -U postgres</code></pre><p>Repeat the last line until it says “accepting connections”. Save the following as <code>init.sql</code>. Each vector counts two concepts in a fixed order, refund and receipt. This deliberately small vocabulary lets you calculate the distance by hand. Both refund editions point in the same direction.</p><pre tabindex="0" aria-label="init.sql" data-file="init.sql"><code class="language-sql">CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE notes (
+  id text PRIMARY KEY,
+  desk text NOT NULL,
+  period daterange NOT NULL,
+  passage text NOT NULL,
+  features vector(2) NOT NULL
+);
+INSERT INTO notes VALUES
+  ('north-1','North','[2025-01-01,2025-04-01)',
+   'Annual refunds within 14 days.', '[1,0]'),
+  ('north-2','North','[2025-04-01,)',
+   'Annual refunds within 21 days.', '[1,0]'),
+  ('south-1','South','[2025-01-01,)',
+   'Annual refunds within 10 days.', '[1,0]'),
+  ('receipt-1','North','[2025-01-01,)',
+   'Receipts are in the billing tab.', '[0,1]');</code></pre><pre tabindex="0" aria-label="Load once · shell" data-file="Load once · shell"><code class="language-shell">docker exec -i "$db" psql -v ON_ERROR_STOP=1 -U postgres &lt; init.sql</code></pre><p>The closing parenthesis excludes April 1 from the first row. <a href="https://www.postgresql.org/docs/17/rangetypes.html">PostgreSQL date ranges</a> also allow the open upper bound on the second. The passages here are abbreviated teaching examples, including a fictional receipt rule.</p>
+<h2>Write a single endpoint</h2>
+<p>Save this as <code>app.py</code>. <a href="https://fastapi.tiangolo.com/tutorial/body/">FastAPI validates a request body</a> against the model. Passing a calendar day as a Python date keeps date comparisons in PostgreSQL. The two allowed desk names are routing labels. Use a separate authorization layer before serving restricted text.</p><pre tabindex="0" aria-label="app.py" data-file="app.py"><code class="language-python">from contextlib import closing
+from datetime import date
+from typing import Literal
+import os
+import re
+
+from fastapi import FastAPI
+from pydantic import BaseModel
+import psycopg2
+
+app = FastAPI()
+
+class Query(BaseModel):
+    question: str
+    desk: Literal["North", "South"]
+    on: date
+
+SQL = """
+    SELECT id, passage FROM notes
+    WHERE desk = %s AND period @&gt; %s::date
+      AND (features &lt;=&gt; %s::vector) &lt; 0.1
+    ORDER BY features &lt;=&gt; %s::vector, id
+    LIMIT 1
+"""
+
+@app.post("/retrieve")
+def retrieve(q: Query):
+    terms = set(re.findall(r"[a-z]+", q.question.lower()))
+    refund = bool(terms &amp; {"refund", "refunds"})
+    receipt = bool(terms &amp; {"receipt", "receipts"})
+    if refund == receipt:
+        return {"action": "abstain"}
+    v = "[1,0]" if refund else "[0,1]"
+    with closing(psycopg2.connect(
+        host="127.0.0.1", port=55432, dbname="postgres",
+        user="postgres", password=os.environ["POSTGRES_PASSWORD"]
+    )) as db, db.cursor() as cur:
+        cur.execute(SQL, (q.desk, q.on, v, v))
+        row = cur.fetchone()
+    if row is None:
+        return {"action": "abstain"}
+    return {"action": "answer", "edition": row[0], "quote": row[1]}</code></pre><p><a href="https://www.psycopg.org/docs/usage.html#passing-parameters-to-sql-queries">Psycopg binds all four parameters</a>. The pgvector operator <code>&lt;=&gt;</code> returns cosine distance. Identical directions have distance zero and our two perpendicular directions have distance one. Without the distance predicate, a South receipt question would select a refund because it is the only row left. The 0.1 cutoff only fits this toy vocabulary.</p>
+<h2>Exercise the boundary</h2>
+<p>Run <code>python -m uvicorn app:app --host 127.0.0.1 --port 8000</code>. In a second terminal, send this request.</p><pre tabindex="0" aria-label="Request · shell" data-file="Request · shell"><code class="language-shell">curl -sS http://127.0.0.1:8000/retrieve \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"Annual refund?","desk":"North","on":"2025-04-01"}'</code></pre><ul><li>Expect <code>north-2</code> and the 21-day quote. Change the day to March 31 to get <code>north-1</code> and 14 days.</li><li>Keep April 1 and switch to South for 10 days. Now change the question to “Receipt?” for an abstention.</li><li>Omit <code>desk</code>. The response should have HTTP status 422. A chat client could use this to prompt for the missing field.</li></ul>
+<p>Stop Uvicorn with Ctrl+C. In the original shell, run <code>docker stop "$db"</code> and <code>unset POSTGRES_PASSWORD</code>. The disposable database is removed when it stops.</p>
+<h2>Know where the shortcut breaks</h2>
+<p>“Can I refund my monthly plan?” still matches the annual policy. A two-word vocabulary cannot establish that the rule answers the question. Add a plan field, label monthly cases and require the right decision before adding fluent generation. Use a restricted database role and pooled connections before expanding beyond a disposable exercise.</p>
+<p>At larger scale, evaluate approximate results against exact search on selective desks. <a href="https://github.com/pgvector/pgvector/blob/v0.8.1/README.md#iterative-index-scans">pgvector documents iterative index scans</a> for filters that discard many candidates. Measure both the number of rows returned and the overlap with the exact top results.</p>
+<p>Use the <a href="https://atlancey.gumroad.com/l/oyhuvf">free Film-Desk Lab</a> for an offline example with real passage grading. The <a href="https://atlancey.gumroad.com/l/whcocj">$49 Production RAG Starter Kit</a> adds a local import path, lexical features, BM25 reranking and source replay if you want to move beyond hand-written rows. It targets one trusted workspace.</p>
+</article><nav aria-label="Related guides" class="next"><p class="label">More engineering guides</p><a href="rag-correct-quote-wrong-answer.html">Diagnose a correct quote with the wrong answer →</a><a href="evaluate-rag-citations-python.html">Verify a citation in Python →</a><a href="prevent-outdated-rag-answers.html">Filter by policy effective date →</a><a href="rag-regression-tests.html">Turn a bad answer into a regression test →</a></nav></main>
+<footer class="wrap"><span>Citation Lab by Atlancey</span><a href="../index.html">Explore the starter kit →</a></footer></body></html>

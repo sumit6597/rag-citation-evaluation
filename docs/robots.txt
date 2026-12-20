@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sumit6597.github.io/rag-citation-evaluation/sitemap.xml

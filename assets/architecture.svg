@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="388" viewBox="0 0 980 388" role="img" aria-labelledby="title desc">
+  <title id="title">Film-Desk retrieval and independent citation grading</title>
+  <desc id="desc">A Loft return question on 21 March goes to BM25 directly, or through a date and desk filter first. The grader checks the answer against labels, dates and source text. The plain answer fails and the scoped answer passes.</desc>
+  <rect width="980" height="388" rx="20" fill="#101923"/>
+  <g fill="none" stroke="#628196" stroke-width="2">
+    <path d="M202 166h16q10 0 10-10v-46q0-10 10-10h19m-29 56v67q0 10 10 10h19"/>
+    <path d="m251 94 6 6-6 6m0 121 6 6-6 6M468 100h49m-6-6 6 6-6 6M468 233h49m-6-6 6 6-6 6M707 100h12q10 0 10 10v113q0 10-10 10h-12m22-67h19m-6-6 6 6-6 6M845 297v-64m-6 6 6-6 6 6"/>
+  </g>
+  <g fill="#182838" stroke="#395366" stroke-width="1.5">
+    <rect x="30" y="106" width="172" height="120" rx="12"/>
+    <rect x="266" y="53" width="202" height="94" rx="12"/>
+    <rect x="266" y="186" width="202" height="94" rx="12"/>
+    <rect x="524" y="53" width="183" height="94" rx="12" fill="#37242a" stroke="#85484b"/>
+    <rect x="524" y="186" width="183" height="94" rx="12" fill="#123932" stroke="#257464"/>
+    <rect x="755" y="106" width="185" height="120" rx="12"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#f8fbff" text-anchor="middle">
+    <g font-size="15" font-weight="bold" fill="#9db9ce" letter-spacing="2">
+      <text x="116" y="137">QUESTION</text>
+      <text x="367" y="33">RETRIEVAL</text>
+      <text x="616" y="33">CITATION</text>
+      <text x="845" y="137">GRADER</text>
+    </g>
+    <g font-size="20" font-weight="bold">
+      <text x="116" y="171">Return time?</text>
+      <text x="367" y="91">BM25 in topic</text>
+      <text x="367" y="224">Desk + date</text>
+      <text x="616" y="91" fill="#ffc0b6">Winter · 18:00</text>
+      <text x="616" y="224" fill="#88f5d8">Spring · 20:00</text>
+      <text x="845" y="171">Check scope</text>
+    </g>
+    <g font-size="17" fill="#c4d6e3">
+      <text x="116" y="198">Loft · 21 March</text>
+      <text x="367" y="119">Ignore eligibility</text>
+      <text x="367" y="252">Then BM25 in topic</text>
+      <text x="616" y="119" fill="#ffc0b6">Fail · expired</text>
+      <text x="616" y="252" fill="#88f5d8">Pass · in force</text>
+      <text x="845" y="198">Replay the span</text>
+    </g>
+    <rect x="30" y="297" width="910" height="62" rx="10" fill="#17232e"/>
+    <text x="485" y="335" font-family="monospace" font-size="17" fill="#c4d6e3">Reference inputs   /   labeled cases   +   handbook text   +   edition dates</text>
+  </g>
+</svg>
