@@ -6,6 +6,10 @@ A film crew asks when to return a projector to the Loft on 21 March 2025. The wi
 
 [Try the Free Demo](https://sumit6597.github.io/rag-citation-evaluation/#demo) · [Download the free lab](https://atlancey.gumroad.com/l/oyhuvf) · [Start here](START-HERE.md) · [Contribute](CONTRIBUTING.md)
 
+## Practice in your browser
+
+[Catch a one-day refund bug](https://sumit6597.github.io/rag-citation-evaluation/rag-playground.html) or [fix a citation that opens the wrong handbook](https://sumit6597.github.io/rag-citation-evaluation/rag-citation-playground.html). Predict the failure, choose a fix and see every test result. Both exercises run in your browser without an account or API key.
+
 ## Run the example
 
 Use Python 3.10 or newer. The CLI uses the standard library and runs without Docker, network access or an API key.
