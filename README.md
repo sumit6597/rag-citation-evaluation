@@ -85,3 +85,5 @@ Run `python3 -m unittest discover -s tests -v` before changing the parser or lab
 ## Using the technique in a support service
 
 The free [lab terms](LICENSE) let you run and adapt this exercise and share the original free ZIP at no charge. Use the [Production RAG Starter Kit — $49](https://atlancey.gumroad.com/l/whcocj) when you need to index your own Markdown, TXT and text PDFs with FastAPI and pgvector, replay a stored source revision or convert a downvote into a service regression. It includes commercial use and free v1.x updates.
+
+Educators who recommend the kit to developers can [apply for a direct affiliate link](https://atlancey.gumroad.com/affiliates). Approved partners earn 20% on qualifying paid kit referrals. Disclose the commission beside your link. The free lab is available to everyone without a referral.

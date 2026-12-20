@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix a wrong RAG citation with identical quotes | RAG Playground</title>
+<meta name="description" content="Swap two handbooks and fix a link that points to the wrong source. Run 12 RAG citation tests in both file orders for free in your browser.">
+<link rel="canonical" href="https://sumit6597.github.io/rag-citation-evaluation/rag-citation-playground.html">
+<meta property="og:title" content="Fix a wrong RAG citation with identical quotes | RAG Playground">
+<meta property="og:description" content="Swap two handbooks and fix a link that points to the wrong source. Run 12 RAG citation tests in both file orders for free in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sumit6597.github.io/rag-citation-evaluation/rag-citation-playground.html">
+<meta property="og:image" content="https://sumit6597.github.io/rag-citation-evaluation/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Fix a wrong RAG citation with identical quotes","url":"https://sumit6597.github.io/rag-citation-evaluation/rag-citation-playground.html","description":"Swap two handbooks and fix a link that points to the wrong source. Run 12 RAG citation tests in both file orders for free in your browser.","isAccessibleForFree":true,"educationalLevel":"Beginner","learningResourceType":"Interactive exercise","inLanguage":"en","author":{"@type":"Person","name":"Sumit Kumar"}}</script>
+<style>*{box-sizing:border-box}
+:root{--ink:#12213a;--blue:#264fee;--paper:#f8f9fc;--panel:#fff;--line:#d6ddea;--muted:#526079;--ok:#07684d;--bad:#ac3529;--hint:#eaf0ff}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--ink:#f0f4ff;--paper:#0c1320;--panel:#162338;--muted:#bed0e5;--line:#405570;--blue:#a4baff;--ok:#8ce9c3;--bad:#ffb4a5;--hint:#23385c}
+}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main,nav{width:min(1040px,92%);margin:auto}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+nav,.brand,.row,.tag,h3{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{gap:26px;font-size:15px;font-weight:600}
+a{color:var(--blue);text-underline-offset:4px}
+nav a{color:var(--muted);text-decoration:none;padding:21px 0}
+nav a[aria-current],nav a:hover{color:var(--blue);box-shadow:inset 0 -3px currentColor}
+.brand{font-size:21px;letter-spacing:-.8px;color:var(--ink);margin-right:auto;padding:0}
+.brand i{width:22px;height:24px;border-radius:3px;transform:skewY(-9deg);background:#264fee;box-shadow:-4px 4px #8ce9c3;margin-left:4px}
+.intro{padding:42px 0 27px}
+.tag,.progress{font-size:15px;font-weight:650;color:var(--blue);justify-content:start}
+.tag span{color:var(--muted);font-weight:400;border-left:1px solid var(--line);padding-left:12px}
+h1,h2,h3,p,blockquote{margin:0}
+h1{font-size:clamp(36px,5vw,62px);line-height:1.05;letter-spacing:-.053em;margin:10px 0 14px;text-wrap:balance}
+h2{font-size:25px;line-height:1.17;letter-spacing:-.035em}
+h3{font-size:18px;line-height:1.25}
+p{color:var(--muted);max-width:72ch}
+.intro p{font-size:19px}
+.work,.more{display:grid;grid-template-columns:1fr 1fr}
+.work{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:0 9px 28px #12213a0b}
+.sources,.task{padding:clamp(22px,3.5vw,42px)}
+.sources{background-color:#12213a;background-image:radial-gradient(#364967 1px, transparent 1px);background-size:16px 16px;color:white}
+.offsets{color:#d6ddea;font-size:14px;margin-top:20px}
+.sources h2{font-size:19px;letter-spacing:-.02em}
+article{background:#fff;color:#12213a;border-radius:3px 12px 12px 12px;position:relative;margin-top:29px;padding:18px 22px;border-top:4px solid var(--tab);box-shadow:0 4px #d1d9e7;--tab:#ffdf84}
+article.second{--tab:#8ce9c3}
+article::before{content:"";position:absolute;bottom:100%;left:0;border-radius:5px 8px 0 0;height:13px;width:24%;background:var(--tab)}
+article span{font-size:14px;font-weight:500;color:#495977}
+blockquote{font:19px/1.38 Georgia,serif;margin-top:10px;text-wrap:pretty}
+.task{align-self:center}
+.task h2{font-size:clamp(24px,2.4vw,31px);margin:10px 0}
+.choices{display:flex;gap:10px;margin-top:22px}
+button,.buy{font:inherit;font-weight:600;cursor:pointer;border-radius:9px;font-size:16px;background:var(--panel);color:var(--blue);border:1px solid var(--blue);padding:13px 10px;min-height:46px}
+.choices button{flex:1}
+button:hover,.choices [aria-pressed=true],.buy{background:#264fee;color:white;border-color:#264fee}
+code{font-size:14px;display:block;font-weight:400;margin-top:7px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+#reverse{color:white;border-color:#acbdd6;font-size:14px;min-height:42px;padding:6px 12px;background:#20395c}
+#reverse:hover{background:#264fee}
+#reverse:focus-visible{outline-color:white}
+#feedback{padding:14px 16px;margin-top:16px;color:var(--ink);background:var(--hint);border-left:4px solid var(--blue);font-size:16px}
+#repair h3{margin:19px 0 6px}
+#repair p{font-size:16px}
+#repair .choices{margin-top:12px}
+#report{border-bottom:1px solid var(--line);padding:30px 0}
+#report p{margin:10px 0 15px}
+#report.fail h2,.miss{color:var(--bad)}
+#report.pass h2{color:var(--ok)}
+summary{color:var(--blue);cursor:pointer;font-weight:600;padding:8px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;overflow-wrap:anywhere}
+td,th{padding:10px 6px;text-align:left;border-bottom:1px solid var(--line)}
+.explain{margin-top:18px}
+.explain p+p{margin-top:8px}
+.more{gap:8%;padding:30px 0}
+.more h2{margin-bottom:16px}
+.more a{display:block;width:fit-content;padding:6px 0}
+.offer p{margin-bottom:12px;font-size:16px}
+.more .buy{padding:12px 18px;text-decoration:none}
+.buy:hover{text-decoration:underline}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding:22px 0 40px}
+@media(max-width:740px){
+ nav{gap:0 16px;font-size:14px;flex-wrap:wrap}
+ nav a{padding:14px 0}
+ .brand{font-size:17px}
+ .brand i{width:16px;height:18px}
+ .work,.more{grid-template-columns:1fr}
+ .more{gap:26px;padding:26px 0}
+ .intro{padding:24px 0 18px}
+ body,.intro p{font-size:16px}
+ .sources,.task{padding:20px}
+ article{padding:13px 15px;margin-top:20px}
+ blockquote{font-size:17px;margin-top:5px}
+ article span{font-size:13px}
+ .choices{margin-top:14px;gap:7px}
+ .choices button{font-size:15px;padding:11px 5px}
+ .tag{font-size:14px;gap:8px}
+ table{font-size:13px;table-layout:fixed}
+ .row h2{font-size:20px}
+ #reset{flex-shrink:0}
+}
+@media(max-width:475px){
+ nav{padding-top:14px}
+ .brand{width:100%;justify-content:start}
+ #repair .choices{flex-direction:column}
+ code{display:inline;margin-left:8px}
+}
+/* DEV embeds the Space in a 600px-tall frame. Keep the first action in view. */
+main{width:min(880px,96%);padding-bottom:12px}
+.intro{padding:14px 0 10px}
+.intro h1{font-size:clamp(22px,4vw,32px);margin:0 0 6px}
+.intro p,.task p,#feedback,#report p{font-size:15px;line-height:1.38}
+.tag,header,.explain,.offsets,.more,footer{display:none}
+.sources,.task{padding:16px}
+article{padding:10px 13px;margin-top:18px}
+article span{font-size:12px}
+blockquote{font-size:16px;margin-top:5px}
+h3,.sources h2{font-size:16px}
+.task h2{font-size:21px;margin:4px 0 8px}
+#picks,.choices{margin:12px 0 0;gap:6px}
+#picks button,#repair button{padding:7px;font-size:14px;min-height:44px}
+#report{padding:12px 0}
+#report h2{font-size:20px}
+#report p{margin:6px 0}
+#reset{font-size:14px;padding:6px}
+#feedback{margin-top:10px;padding:8px}
+#repair h3{margin-top:12px}
+.follow{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin-top:10px}
+.follow a{padding:5px 0}
+@media(min-width:580px){.work{grid-template-columns:46% 54%}}
+@media(max-width:579px){
+ .intro{padding:8px 0}
+ .intro p,.task p,#feedback{font-size:14px}
+ .sources,.task{padding:10px}
+ .sources h2{font-size:14px}
+ article{margin-top:8px;padding:6px 10px;box-shadow:none}
+ article::before{display:none}
+ blockquote{font-size:15px;line-height:1.25}
+ .task h2{font-size:18px}
+ .progress{font-size:13px}
+ .row h2{font-size:16px}
+ #reverse{min-height:36px;padding:4px 10px}
+}
+</style>
+<noscript><style>.choices,.progress,#reverse{display:none}</style></noscript>
+</head>
+<body>
+<main>
+<div class="intro">
+<div class="tag">RAG Playground <span>Free browser exercise</span></div>
+<h1>Right answer, wrong handbook</h1>
+<p>On March 21, 2025 a borrower at <strong>Pier</strong> asks where to leave memory cards. Search finds the Pier handbook. The bot copies its answer but loses the link.</p>
+</div>
+<div class="work">
+<section class="sources" aria-label="Handbooks in lookup order">
+<div class="row"><h2>File order</h2><button id="reverse">Swap files</button></div>
+<div id="files">
+<article><h3>Loft <span>Characters [140, 192)</span></h3><blockquote>Leave memory cards in a numbered sleeve at the desk.</blockquote></article>
+<article class="second"><h3>Pier <span>Characters [123, 175)</span></h3><blockquote>Leave memory cards in a numbered sleeve at the desk.</blockquote></article>
+</div>
+<p class="offsets">Each range starts at the first character and stops just before the second number. Both quotes are 52 characters long.</p>
+</section>
+<section class="task" aria-labelledby="question">
+<div class="progress" id="progress">Step 1 of 2</div>
+<h2 id="question">Which file will the link open?</h2>
+<p id="clue">To rebuild the link, the bot picks the <strong>first</strong> current file containing the answer. Both files are current. Predict what the bot does, even if you think it’s wrong.</p>
+<div id="picks" class="choices"><button>Loft</button><button>Pier</button></div>
+<div id="feedback" tabindex="-1" hidden></div>
+<div id="repair" hidden>
+<h3>How would you keep the right link?</h3>
+<p>Choose a fix to test all 12 questions in both file orders.</p>
+<div class="choices"><button>Find the first matching quote</button><button>Keep the file and position from search</button></div>
+</div>
+</section>
+</div>
+
+<noscript><p>Enable JavaScript to run the tests, or follow the <a href="https://dev.to/sumit_kumar_0/can-you-spot-the-rag-bug-that-passed-all-12-answer-checks-263f">Python tutorial on DEV</a>.</p></noscript>
+<section id="report" hidden aria-labelledby="score">
+<div class="row"><h2 id="score" tabindex="-1"></h2><button id="reset" type="button">Start over</button></div>
+<p id="lesson"></p>
+<details id="results"><summary>Compare expected and actual results</summary>
+<table><thead><tr><th scope="col">Test</th><th scope="col">Expected</th><th scope="col">Returned</th></tr></thead><tbody id="rows"></tbody></table></details>
+</section>
+<div class="follow">
+<a href="https://sumit6597.github.io/rag-citation-evaluation/rag-citation-playground.html?utm_source=dev&amp;utm_medium=embed&amp;utm_campaign=policy_v1" target="_blank" rel="noopener">Full exercise and sources</a>
+<a href="https://sumit6597.github.io/rag-citation-evaluation/ai-detective.html" target="_blank" rel="noopener">Play AI Detective</a>
+</div>
+</main>
+<script>(()=>{"use strict"; const data={"docs":{"refund-winter":{"id":"refund-winter","desk":"North","from":"2025-01-01","until":"2025-04-01","text":"## Refund window\n\nThe annual plan refund window is 14 days after purchase.\n\nUse the date on the first paid invoice as the purchase date. Pending authorizations do not start the clock.\n","digest":"fb97ec6583dc0ccc30a066e2d9211bdac5ee3c8924cf581128ec641a2c356d60"},"refund-spring":{"id":"refund-spring","desk":"North","from":"2025-04-01","until":null,"text":"## Refund window\n\nNorth customers can request an annual plan refund within 21 days of purchase.\n\nAttach the receipt to the request. The billing desk records the day it received the request even if a weekend delays the reply.\n","digest":"781f42e3f5c31de513893e86abcfb23a501548c5285b871a2256234c5d36584d"},"refund-south":{"id":"refund-south","desk":"South","from":"2025-01-01","until":null,"text":"## Refund window\n\nSouth customers can request an annual plan refund within 10 days of purchase.\n\nThe regional support desk owns the decision. Keep the request confirmation until the credit appears on the statement.\n","digest":"e3a1c38716864793f3ba34f3f40f88a2fd3e3895d24fbd9ad34fbed1ba9e2ff7"},"seat-change":{"id":"seat-change","desk":"*","from":"2025-01-01","until":null,"text":"## Seat changes\n\nRemoved seats stop renewing at the next billing cycle.\n\nRemoving access immediately signs the member out. Finance can preview the upcoming seat count before closing the invoice.\n","digest":"0b186c6f2864aa5c5d6a01df18d933f357bd093f6bd4149223ec0cdac15568f4"},"loft-winter":{"id":"loft-winter","text":"# Loft desk winter edition\n\n## Moonbeam return\n\nThe Moonbeam projector return time is 18:00 on the final loan day.\n\n## Memory cards\n\nLeave memory cards in a numbered sleeve at the desk.\n","digest":"2b4b854bcb5f52d9c58861c4a66c45d3a97d9fc782dd2214dc7dffc93ef8e236","desk":"Loft","from":"2025-01-01","until":"2025-03-01"},"loft-spring":{"id":"loft-spring","text":"# Loft desk spring edition\n\n## Moonbeam return\n\nBring the Moonbeam back to the Loft by 20:00 on the last day of the loan.\n\n## Memory cards\n\nLeave memory cards in a numbered sleeve at the desk.\n","digest":"ac7f7d3331676e28af567295de6e09bf80d457649a8667af75de4854b48617a1","desk":"Loft","from":"2025-03-01","until":null},"pier":{"id":"pier","text":"# Pier desk handbook\n\n## Moonbeam return\n\nThe Pier accepts Moonbeam returns until 16:00 on the last day.\n\n## Memory cards\n\nLeave memory cards in a numbered sleeve at the desk.\n","digest":"32db7510660ec7a31d7e81e2681541f1fffc94c6fb79551b4bc796be84ec8a96","desk":"Pier","from":"2025-01-01","until":null},"packing-list":{"id":"packing-list","text":"# Packing list and desk procedures\n\n## Cable pouch\n\nPack two HDMI leads and one blue USB adapter in the cable pouch.\n\n## Loan extension\n\nRequest one extra loan day in the booking log before the original return time.\n\n## Cap storage\n\nThe MB-2 lens cap goes in the green pocket of its case.\n\nThe LX-4 lens cap goes in the orange pocket of its case.\n\n## Slate label\n\nThe clapperboard marked 🎬 takes the paper label reading Take Two.\n","digest":"aa262aacdd7d8015eb9683e7de927dd9f9fbc0706032b291873d6fa79133d0f1","desk":"*","from":"2025-01-01","until":null}},"cases":[{"id":"last-show","slice":"current","question":"What is the Moonbeam projector return time on the final loan day?","topic":"moonbeam-return","desk":"Loft","on":"2025-03-21","action":"answer","doc":"loft-spring","quote":"Bring the Moonbeam back to the Loft by 20:00 on the last day of the loan."},{"id":"archive-night","slice":"historical","question":"What is the Moonbeam projector return time on the final loan day?","topic":"moonbeam-return","desk":"Loft","on":"2025-02-28","action":"answer","doc":"loft-winter","quote":"The Moonbeam projector return time is 18:00 on the final loan day."},{"id":"changeover","slice":"boundary","question":"When is the Moonbeam due back?","topic":"moonbeam-return","desk":"Loft","on":"2025-03-01","action":"answer","doc":"loft-spring","quote":"Bring the Moonbeam back to the Loft by 20:00 on the last day of the loan."},{"id":"pier-screen","slice":"sibling-desk","question":"What is the Moonbeam projector return time on the final loan day?","topic":"moonbeam-return","desk":"Pier","on":"2025-03-21","action":"answer","doc":"pier","quote":"The Pier accepts Moonbeam returns until 16:00 on the last day."},{"id":"which-desk","slice":"needs-detail","question":"What is the Moonbeam projector return time?","topic":"moonbeam-return","desk":null,"on":"2025-03-21","action":"clarify"},{"id":"before-print","slice":"no-valid-edition","question":"What was the Loft deadline for returning the Moonbeam on that date?","topic":"moonbeam-return","desk":"Loft","on":"2024-12-31","action":"abstain"},{"id":"cable-bag","slice":"shared-rule","question":"What goes in the cable pouch?","topic":"cable-pouch","desk":null,"on":"2025-03-21","action":"answer","doc":"packing-list","quote":"Pack two HDMI leads and one blue USB adapter in the cable pouch."},{"id":"one-more-day","slice":"shared-rule","question":"How do I request a loan extension?","topic":"loan-extension","desk":"Pier","on":"2025-03-21","action":"answer","doc":"packing-list","quote":"Request one extra loan day in the booking log before the original return time."},{"id":"orange-pocket","slice":"exact-identifier","question":"Which pocket holds the LX-4 lens cap?","topic":"cap-storage","desk":"Loft","on":"2025-03-21","action":"answer","doc":"packing-list","quote":"The LX-4 lens cap goes in the orange pocket of its case."},{"id":"pier-cards","slice":"identical-text","question":"Where do I leave memory cards?","topic":"memory-cards","desk":"Pier","on":"2025-03-21","action":"answer","doc":"pier","quote":"Leave memory cards in a numbered sleeve at the desk."},{"id":"rain-check","slice":"missing-rule","question":"Does insurance cover a Moonbeam projector returned in the rain?","topic":"rain-insurance","desk":"Loft","on":"2025-03-21","action":"abstain"},{"id":"slate-label","slice":"unicode-span","question":"Which paper label goes on the clapperboard?","topic":"slate-label","desk":null,"on":"2025-03-21","action":"answer","doc":"packing-list","quote":"The clapperboard marked 🎬 takes the paper label reading Take Two."}],"questions":[{"kind":"service","id":"billing-current","corpus":"billing","question":"What is the annual plan refund window after purchase?","topic":"refund-window","desk":"North","on":"2025-04-03","action":"answer","doc":"refund-spring","quote":"North customers can request an annual plan refund within 21 days of purchase."},{"kind":"service","id":"billing-seat","corpus":"billing","question":"When do removed seats stop renewing?","topic":"seat-changes","desk":null,"on":"2025-04-03","action":"answer","doc":"seat-change","quote":"Removed seats stop renewing at the next billing cycle."},{"kind":"service","id":"billing-no-crypto","corpus":"billing","question":"Can I pay in cryptocurrency?","topic":"crypto-payments","desk":"North","on":"2025-04-03","action":"abstain"}],"stop":["a","an","and","are","at","by","do","does","for","from","how","i","in","is","it","of","on","the","to","what","when","where","which","with"],"billing":[{"doc":"refund-winter","topic":"refund-window","start":18,"end":74,"quote":"The annual plan refund window is 14 days after purchase."},{"doc":"refund-winter","topic":"refund-window","start":76,"end":183,"quote":"Use the date on the first paid invoice as the purchase date. Pending authorizations do not start the clock."},{"doc":"refund-spring","topic":"refund-window","start":18,"end":95,"quote":"North customers can request an annual plan refund within 21 days of purchase."},{"doc":"refund-spring","topic":"refund-window","start":97,"end":224,"quote":"Attach the receipt to the request. The billing desk records the day it received the request even if a weekend delays the reply."},{"doc":"refund-south","topic":"refund-window","start":18,"end":95,"quote":"South customers can request an annual plan refund within 10 days of purchase."},{"doc":"refund-south","topic":"refund-window","start":97,"end":214,"quote":"The regional support desk owns the decision. Keep the request confirmation until the credit appears on the statement."},{"doc":"seat-change","topic":"seat-changes","start":17,"end":71,"quote":"Removed seats stop renewing at the next billing cycle."},{"doc":"seat-change","topic":"seat-changes","start":73,"end":194,"quote":"Removing access immediately signs the member out. Finance can preview the upcoming seat count before closing the invoice."}],"film":[{"doc":"loft-winter","topic":"moonbeam-return","start":48,"end":114,"quote":"The Moonbeam projector return time is 18:00 on the final loan day."},{"doc":"loft-winter","topic":"memory-cards","start":133,"end":185,"quote":"Leave memory cards in a numbered sleeve at the desk."},{"doc":"loft-spring","topic":"moonbeam-return","start":48,"end":121,"quote":"Bring the Moonbeam back to the Loft by 20:00 on the last day of the loan."},{"doc":"loft-spring","topic":"memory-cards","start":140,"end":192,"quote":"Leave memory cards in a numbered sleeve at the desk."},{"doc":"pier","topic":"moonbeam-return","start":42,"end":104,"quote":"The Pier accepts Moonbeam returns until 16:00 on the last day."},{"doc":"pier","topic":"memory-cards","start":123,"end":175,"quote":"Leave memory cards in a numbered sleeve at the desk."},{"doc":"packing-list","topic":"cable-pouch","start":52,"end":116,"quote":"Pack two HDMI leads and one blue USB adapter in the cable pouch."},{"doc":"packing-list","topic":"loan-extension","start":137,"end":215,"quote":"Request one extra loan day in the booking log before the original return time."},{"doc":"packing-list","topic":"cap-storage","start":233,"end":288,"quote":"The MB-2 lens cap goes in the green pocket of its case."},{"doc":"packing-list","topic":"cap-storage","start":290,"end":346,"quote":"The LX-4 lens cap goes in the orange pocket of its case."},{"doc":"packing-list","topic":"slate-label","start":364,"end":429,"quote":"The clapperboard marked 🎬 takes the paper label reading Take Two."}]};
+const $ = id => document.getElementById(id);
+const announce = action => document.dispatchEvent(new CustomEvent("citationlab",{detail:{action}}));
+const stop = new Set(data.stop);
+const terms = text => (text.toLowerCase().match(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu)||[]).filter(t=>!stop.has(t));
+const active = (d,on) => d.from <= on && (!d.until || on < d.until);
+const allowed = (d,desk) => d.desk==="*" || d.desk===desk;
+const exact = p => [...data.docs[p.doc].text].slice(p.start,p.end).join("")===p.quote;
+const fmt = d => new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+const esc = t => String(t).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const windowText = d => (d.desk==="*"?"All desks":d.desk)+" · "+(d.until?fmt(d.from)+" to "+fmt(new Date(Date.parse(d.until)-86400000).toISOString().slice(0,10)):"From "+fmt(d.from));
+
+// The free lab computes BM25 statistics after filtering the candidate pool.
+function best(question, pool){
+  if(!pool.length) return null;
+  const query = new Set(terms(question));
+  const bags = pool.map(p=>terms(p.quote+" "+p.topic.replaceAll("-"," ")));
+  const mean = bags.reduce((sum,b)=>sum+b.length,0)/bags.length || 1;
+  let high=0, winner=null;
+  pool.forEach((p,i)=>{
+    const bag=bags[i];
+    let score=0;
+    for(const word of [...query].sort()){
+      const tf=bag.filter(t=>t===word).length;
+      if(!tf) continue;
+      const df=bags.filter(b=>b.includes(word)).length;
+      score+=Math.log1p((pool.length-df+.5)/(df+.5))*tf*2.2/(tf+1.2*(.25+.75*bag.length/mean));
+    }
+    if(score>high || (winner && high===score && (p.doc<winner.doc || (p.doc===winner.doc && p.start<winner.start)))){
+      high=score; winner=p;
+    }
+  });
+  return winner;
+}
+function predict(c,scoped,bank=data.billing){
+  let pool=bank.filter(p=>p.topic===c.topic);
+  if(scoped){
+    pool=pool.filter(p=>active(data.docs[p.doc],c.on));
+    if(!c.desk && pool.some(p=>data.docs[p.doc].desk!=="*")) return {action:"clarify"};
+    pool=pool.filter(p=>allowed(data.docs[p.doc],c.desk));
+  }
+  const p=best(c.question,pool);
+  return p?{action:"answer",p}:{action:"abstain"};
+}
+function grade(c,r){
+  if(r.action!==c.action) return false;
+  if(!r.p) return true;
+  const p=r.p,d=data.docs[p.doc];
+  return p.doc===c.doc && p.quote===c.quote && exact(p) && active(d,c.on) && allowed(d,c.desk);
+}
+const cards = !!$("files");
+const picks = [...$("picks").querySelectorAll("button")];
+const fixes = [...$("repair").querySelectorAll("button")];
+let reversed = false;
+
+// Keep the article's ranking fixed so the only variable is the end date.
+const policies = ["refund-winter","refund-spring","refund-south"].map(id=>data.docs[id]);
+const dates = [
+  ["2025-03-31","North","refund-winter"],
+  ["2025-04-01","North","refund-spring"],
+  ["2025-04-02","North","refund-spring"],
+  ["2025-04-01","South","refund-south"],
+  ["2025-04-01",null,"clarify"],
+  ["2024-12-31","North","abstain"]
+];
+function policy([on,desk],fixed){
+  const eligible = policies.filter(d=>active(d,on) || (!fixed && on===d.until));
+  if(!desk && eligible.length) return "clarify";
+  return eligible.find(d=>d.desk===desk)?.id || "abstain";
+}
+function description(id){
+  const p = data.billing.find(p=>p.doc===id);
+  return p ? id.slice(7)+" · "+p.quote.match(/\d+ days/)[0] : id;
+}
+function dateTests(fixed){
+  return dates.map(c=>{
+    const got = policy(c,fixed);
+    return [fmt(c[0])+" · "+(c[1]||"No desk"),description(c[2]),description(got),got===c[2]];
+  });
+}
+function filmTests(fixed){
+  const rows = [];
+  const cardsCase = data.cases.find(c=>c.id==="pier-cards");
+  for(const bank of [data.film,[...data.film].reverse()]){
+    const first = data.docs[bank.find(p=>p.quote===cardsCase.quote && active(data.docs[p.doc],cardsCase.on)).doc].desk;
+    for(const c of data.cases){
+      const r = predict(c,true,bank);
+      if(!fixed && r.p){
+        const answer = r.p.quote;
+        r.p = bank.find(p=>p.quote===answer && active(data.docs[p.doc],c.on));
+      }
+      rows.push([c.id+" · "+first+" first",c.doc||c.action,r.p?.doc||r.action,grade(c,r)]);
+    }
+  }
+  return rows;
+}
+function focusOn(node){
+  node.focus({preventScroll:true});
+  node.scrollIntoView({block:"nearest"});
+}
+function select(buttons,index){
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
+}
+function reset(){
+  $("report").hidden = $("feedback").hidden = $("repair").hidden = true;
+  $("results").open = false;
+  $("progress").textContent = "Step 1 of 2";
+  select(picks,-1);
+  select(fixes,-1);
+}
+function swap(){
+  reversed = !reversed;
+  $("files").prepend($("files").lastElementChild);
+  reset();
+  $("progress").textContent += reversed ? " · Pier first" : " · Loft first";
+  announce("change");
+}
+if(cards) $("reverse").onclick = swap;
+$("reset").onclick = ()=>{
+  if(reversed) swap();
+  else reset();
+  focusOn(picks[0]);
+  announce("replay");
+};
+picks.forEach((button,i)=>button.onclick = ()=>{
+  reset();
+  select(picks,i);
+  const out = $("feedback");
+  let correct;
+  if(cards){
+    const first = reversed ? "Pier" : "Loft";
+    correct = button.textContent===first;
+    out.textContent = correct ? (reversed ?
+      "Yes. Pier comes first this time, so the broken rule gets lucky. Swap the files and it points to Loft." :
+      "Yes. The words match perfectly, but Loft cannot speak for Pier. A quote alone can’t identify its source.") :
+      "Check the file order. "+first+" contains those exact words and comes first. Try again.";
+  }else{
+    const got = policy(dates[i],false);
+    correct = got!==dates[i][2];
+    out.textContent = correct ?
+      "You found it. The bot offers 14 days on April 1. Spring gives the customer 21 days. Both neighboring dates pass." :
+      "The bot returns "+description(got)+". That matches the handbook. Try the day both rules qualify.";
+  }
+  out.hidden = false;
+  if(correct){
+    $("progress").textContent = "Step 2 of 2";
+    $("repair").hidden = false;
+  }
+  focusOn(out);
+  if(correct) $("repair").scrollIntoView({block:"nearest"});
+  announce("run");
+});
+fixes.forEach((button,i)=>button.onclick = ()=>{
+  select(fixes,i);
+  const fixed = cards ? i===1 : i===0;
+  const run = cards ? filmTests : dateTests;
+  const tests = run(fixed);
+  const passed = tests.filter(t=>t[3]).length;
+  const ok = passed===tests.length;
+  $("rows").replaceChildren();
+  for(const [name,expected,got,pass] of tests){
+    const row = $("rows").insertRow();
+    if(!pass) row.className = "miss";
+    row.insertCell().textContent = name;
+    row.insertCell().textContent = expected;
+    row.insertCell().textContent = (pass?"Pass · ":"Fail · ")+got;
+  }
+  $("report").className = ok ? "pass" : "fail";
+  const before = fixed ? run(false).filter(t=>t[3]).length : passed;
+  $("score").textContent = (ok ? "Fixed! " : "")+passed+" of "+tests.length+" checks passed";
+  const improvement = ok ? "Up from "+before+" of "+tests.length+". " : "";
+  const explanation = cards ? (ok ?
+    "Every citation survives both file orders. Keep the selected file ID, revision and character positions with the answer. Check the desk and date when you replay the quote." :
+    "All 12 answers still match. With Loft first, the Pier memory card link fails. Reversing the files hides the bug. Try the other fix.") : (ok ?
+    "April 1 belongs to spring alone. Store the first invalid day as the stop date. Test the day before, the switch itself and the day after. Ask for the desk when it’s missing and decline to answer when no rule applies." :
+    "Through April 1 keeps winter open one day too long. Both rules qualify and winter wins. Try a rule that excludes the switch date.");
+  $("lesson").textContent = improvement + explanation;
+  $("report").hidden = false;
+  $("results").open = false;
+  if(!ok) $("rows").prepend($("rows").querySelector(".miss"));
+  focusOn($("score"));
+  $("report").scrollIntoView({block:"nearest"});
+  announce(ok?"fix":"run");
+});
+document.addEventListener("click",e=>{
+  const action=e.target.closest("[data-track]")?.dataset.track;
+  if(action) announce(action);
+});
+$("results").ontoggle = ()=>{if($("results").open) announce("inspect");};
+reset();
+
+
+})();</script>
+</body></html>

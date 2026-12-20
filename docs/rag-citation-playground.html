@@ -159,13 +159,13 @@ footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);paddin
 <a href="rag-playground.html">Fix an outdated RAG answer with date filtering</a>
 <a href="ai-detective.html">Play AI Detective and build a film club assistant</a>
 <a href="https://dev.to/sumit_kumar_0/can-you-spot-the-rag-bug-that-passed-all-12-answer-checks-263f">Read the Python walkthrough on DEV</a>
-<a href="https://atlancey.gumroad.com/l/oyhuvf" data-track="free">Download the free Film-Desk Lab</a>
+<a href="https://gum.co/u/qug362jd" data-track="free">Download the free Film-Desk Lab</a>
 </div>
 <div class="offer">
 <h2>Test your own policies</h2>
 <p>With the Production RAG Starter Kit, import your Markdown, text or searchable PDFs, replay a citation and save a wrong answer as a test.</p>
 <p>Run it locally with Docker and Python. Includes FastAPI, pgvector, source code and a commercial license.</p>
-<a class="buy" data-track="paid" href="https://atlancey.gumroad.com/l/whcocj">View the $49 kit on Gumroad <span aria-hidden="true">↗</span></a>
+<a class="buy" data-track="paid" href="https://gum.co/u/f25aue2d">View the $49 kit on Gumroad <span aria-hidden="true">↗</span></a>
 </div>
 </section>
 <footer>By Sumit Kumar at Atlancey. I sell the optional kit. This exercise runs locally on fictional examples, without an account or API key.</footer>
@@ -361,5 +361,11 @@ document.addEventListener("click",e=>{
 $("results").ontoggle = ()=>{if($("results").open) announce("inspect");};
 reset();
 
+/* source */
+const ref = new URLSearchParams(location.search);
+if(ref.get("utm_source")==="huggingface" && ref.get("utm_campaign")==="policy_v1"){
+  document.querySelector('[data-track="paid"]').href="https://gum.co/u/cuamtm4u";
+}
+/* end source */
 })();</script>
 </body></html>
